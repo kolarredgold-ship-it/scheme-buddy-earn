@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
 import { Eye, EyeOff, ArrowLeft } from "lucide-react";
@@ -134,7 +134,7 @@ const Signup = () => {
           <div className="mx-auto h-12 w-12 rounded-xl bg-primary flex items-center justify-center mb-4">
             <span className="text-primary-foreground font-bold text-xl" style={{ fontFamily: 'Space Grotesk' }}>T</span>
           </div>
-          <CardTitle className="text-2xl">Create Account</CardTitle>
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">Create your Smartlio account</h1>
           <CardDescription>Free to join — schemes, jobs &amp; AI student tools</CardDescription>
         </CardHeader>
         <CardContent>

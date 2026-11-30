@@ -572,6 +572,7 @@ const Index = () => {
         path="/"
       />
       <div className="pb-24 md:pb-12 bg-background">
+        <h1 className="sr-only">Smartlio — AI career tools and government schemes</h1>
         {/* HERO — Coursera inspired: search bar + dual promo cards */}
         <section className="bg-background border-b border-border/50">
           <div className="container mx-auto px-5 md:px-8 lg:px-12 pt-6 md:pt-10 pb-8 md:pb-14">
@@ -619,9 +620,9 @@ const Index = () => {
                 <div className="absolute -top-16 -right-10 h-64 w-64 rounded-full bg-pink-400/40 blur-2xl" />
                 <div className="absolute bottom-0 right-8 h-44 w-44 rounded-full bg-white/15" />
                 <div className="relative z-10 max-w-sm text-white">
-                  <h1 className="text-[1.6rem] sm:text-3xl md:text-5xl font-extrabold leading-[1.05] tracking-tight" style={{ fontFamily: "Plus Jakarta Sans" }}>
+                  <h2 className="text-[1.6rem] sm:text-3xl md:text-5xl font-extrabold leading-[1.05] tracking-tight" style={{ fontFamily: "Plus Jakarta Sans" }}>
                     Start, switch, or advance your career
-                  </h1>
+                  </h2>
                   <p className="mt-3 sm:mt-4 text-sm md:text-base text-white/85">
                     Grow with 2,500+ government schemes, AI tools and career programs — built for Bharat.
                   </p>
@@ -678,9 +679,9 @@ const Index = () => {
                     <div className="absolute -top-16 -right-10 h-64 w-64 rounded-full bg-pink-400/40 blur-2xl" />
                     <div className="absolute bottom-0 right-8 h-44 w-44 rounded-full bg-white/15" />
                     <div className="relative z-10 max-w-sm text-white">
-                      <h1 className="text-[1.6rem] sm:text-3xl md:text-5xl font-extrabold leading-[1.05] tracking-tight" style={{ fontFamily: "Plus Jakarta Sans" }}>
+                      <h2 className="text-[1.6rem] sm:text-3xl md:text-5xl font-extrabold leading-[1.05] tracking-tight" style={{ fontFamily: "Plus Jakarta Sans" }}>
                         Looking for Job, Start, switch, or advance your career
-                      </h1>
+                      </h2>
                       <p className="mt-3 sm:mt-4 text-sm md:text-base text-white/85">
                         Grow with SmartLio AI tools and career programs — built for Bharat.
                       </p>

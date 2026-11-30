@@ -1,3 +1,7 @@
+# Approved SEO corrections
+- [x] Give homepage, login, signup and OAuth consent exactly one descriptive main heading; verified at phone and desktop widths.
+- [ ] Resolve Google’s conflicting homepage canonical — Smartlio signals are correct; blocked on access to the disconnected techrola.in domain to restore forwarding, then Google recrawling.
+
 # Loading improvements
 - [x] Reduce homepage image downloads and startup delay.
 - [x] Cache homepage reads and show a clear failure instead of endless loading.

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Loader2, ShieldCheck } from "lucide-react";
 
 type AuthorizationDetails = {
@@ -85,7 +85,7 @@ export default function OAuthConsent() {
           <div className="mx-auto h-12 w-12 rounded-xl bg-primary flex items-center justify-center mb-3">
             <ShieldCheck className="h-6 w-6 text-primary-foreground" />
           </div>
-          <CardTitle className="text-2xl">Authorize access</CardTitle>
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">Authorize Smartlio account access</h1>
           <CardDescription>
             {error
               ? "We couldn't load this authorization request."
