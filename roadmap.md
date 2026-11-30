@@ -1,3 +1,8 @@
+# Free-tier AI generation
+- [ ] Switch reports and user-facing AI tools to a provider's limited free tier without changing user credit allowances or restarting automatic generation.
+- [ ] Request the provider connection, test request/error handling, and deploy after the hosted database is resumed.
+- [ ] Resolve preview deployment failure — blocked by the paused hosted database, not a source compilation error.
+
 # Approved SEO corrections
 - [x] Give homepage, login, signup and OAuth consent exactly one descriptive main heading; verified at phone and desktop widths.
 - [ ] Resolve Google’s conflicting homepage canonical — Smartlio signals are correct; blocked on access to the disconnected techrola.in domain to restore forwarding, then Google recrawling.
