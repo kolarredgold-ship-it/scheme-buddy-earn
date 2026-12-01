@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -40,8 +41,6 @@ serve(async (req) => {
       }
     }
 
-    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    if (!DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY not configured");
 
     let systemPrompt: string;
     let userPrompt: string;
@@ -115,31 +114,7 @@ Return ONLY valid JSON: {"score":7,"feedback":"...","suggestions":"..."}`;
       throw new Error("Invalid action");
     }
 
-    const response = await fetch("https://api.deepseek.com/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${DEEPSEEK_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-        temperature: 0.7,
-        max_tokens: 4000,
-      }),
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error("DeepSeek error:", response.status, errText);
-      throw new Error(`AI API error: ${response.status}`);
-    }
-
-    const data = await response.json();
-    const raw = data.choices?.[0]?.message?.content || "";
+    const raw = await generateFreeTierText({ system: systemPrompt, prompt: userPrompt, maxOutputTokens: 4000, json: action !== "ask-question" });
 
     let parsed;
     try {
@@ -168,6 +143,7 @@ Return ONLY valid JSON: {"score":7,"feedback":"...","suggestions":"..."}`;
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
+    if (error instanceof FreeTierAIError) return freeTierErrorResponse(error, corsHeaders);
     console.error("Error:", error);
     return new Response(JSON.stringify({ error: error.message }), {
       status: 500,

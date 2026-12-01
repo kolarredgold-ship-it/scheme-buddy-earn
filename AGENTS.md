@@ -6,3 +6,4 @@
 - Report chapter requests claim allowance by an owned report ID through an idempotent RPC, so retries and resumed parts do not consume additional report credits.
 - Top-up eligibility is checked in shared purchase controls and at order creation, with a payment-table trigger as the final backstop against bypasses.
 - Blog and scheme detail metadata use the shared Helmet-backed Seo component so canonical, social tags and structured data are cleaned up on navigation; static HTML remains the non-JavaScript crawler fallback.
+- Report and user-facing tool inference share a server-only connector adapter with bounded output, structured JSON support and explicit quota failures, so provider migration does not fork prompts or silently invoke paid fallbacks.

@@ -1,3 +1,5 @@
+import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -14,16 +16,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    const deepseekKey = Deno.env.get("DEEPSEEK_API_KEY");
-    const aiConfig = deepseekKey
-      ? { url: "https://api.deepseek.com/chat/completions", key: deepseekKey, model: "deepseek-chat" }
-      : null;
-
-    if (!aiConfig) {
-      return new Response(JSON.stringify({ success: false, error: "AI not configured" }), {
-        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
 
     const typeLabel = type === "school" ? "schools" : type === "college" ? "colleges" : "colleges and schools";
     const prompt = `List ${typeLabel} located in or near "${location}" in India. Return up to 12 entries. Do not rank, prioritize, or label any as "top". Just list them as a neutral directory.
@@ -37,36 +29,7 @@ Rules:
 - "website" should be the official site if known; otherwise empty string
 - Do not include words like "top", "best", "leading", "premier" anywhere`;
 
-    const aiHeaders: Record<string, string> = {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${aiConfig.key}`,
-    };
-
-    const aiRes = await fetch(aiConfig.url, {
-      method: "POST",
-      headers: aiHeaders,
-      body: JSON.stringify({
-        model: aiConfig.model,
-        messages: [
-          { role: "system", content: "You return only valid JSON. No markdown, no commentary." },
-          { role: "user", content: prompt },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.3,
-      }),
-    });
-
-    if (!aiRes.ok) {
-      const t = await aiRes.text();
-      console.error("AI error:", aiRes.status, t.slice(0, 300));
-      const unavailable = aiRes.status === 402 || /insufficient/i.test(t);
-      return new Response(JSON.stringify({ success: false, error: unavailable ? "College search is temporarily unavailable. Please try again later." : "Could not load results. Please try again." }), {
-        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const aiJson = await aiRes.json();
-    const content = aiJson.choices?.[0]?.message?.content || "{}";
+    const content = await generateFreeTierText({ system: "You return only valid JSON. No markdown, no commentary.", prompt, maxOutputTokens: 4000, temperature: 0.3, json: true });
     let parsed: any = {};
     try { parsed = JSON.parse(content); } catch { parsed = {}; }
     const items = Array.isArray(parsed.items) ? parsed.items : [];
@@ -75,6 +38,7 @@ Rules:
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
+    if (e instanceof FreeTierAIError) return freeTierErrorResponse(e, corsHeaders);
     return new Response(JSON.stringify({ success: false, error: String(e?.message || e) }), {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

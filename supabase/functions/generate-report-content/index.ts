@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -43,8 +44,6 @@ serve(async (req) => {
       }
     }
 
-    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    if (!DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY not configured");
 
     let prompt: string;
     let systemPrompt: string;
@@ -175,31 +174,7 @@ Generate the BIBLIOGRAPHY only. It MUST fit on a single page (maximum 12-15 refe
       prompt = chapterPrompts[chapter] || chapterPrompts['1'];
     }
 
-    const response = await fetch("https://api.deepseek.com/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${DEEPSEEK_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: prompt },
-        ],
-        temperature: 0.7,
-        max_tokens: 8000,
-      }),
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error("AI error:", response.status, errText);
-      throw new Error(`AI API error: ${response.status}`);
-    }
-
-    const data = await response.json();
-    const raw = data.choices?.[0]?.message?.content || "";
+    const raw = await generateFreeTierText({ system: systemPrompt, prompt, maxOutputTokens: 8000, json: mode === "quick" });
 
     if (mode === "quick") {
       let content;
@@ -218,6 +193,7 @@ Generate the BIBLIOGRAPHY only. It MUST fit on a single page (maximum 12-15 refe
       });
     }
   } catch (error) {
+    if (error instanceof FreeTierAIError) return freeTierErrorResponse(error, corsHeaders);
     console.error("Error:", error);
     return new Response(JSON.stringify({ error: error.message }), {
       status: 500,

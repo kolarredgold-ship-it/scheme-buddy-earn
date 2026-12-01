@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -225,40 +226,12 @@ serve(async (req) => {
       });
     }
 
-    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    const aiUrl = "https://api.deepseek.com/chat/completions";
-    const aiKey = DEEPSEEK_API_KEY;
-    const model = "deepseek-chat";
-    if (!aiKey) throw new Error("DEEPSEEK_API_KEY not configured");
-
-    const response = await fetch(aiUrl, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${aiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: "system", content: SYSTEM_BASE },
-          { role: "user", content: prompt },
-        ],
-        temperature: 0.7,
-        max_tokens: 4000,
-      }),
-    });
-
-    if (!response.ok) {
-      const t = await response.text();
-      console.error("AI error:", response.status, t);
-      throw new Error(`AI API error: ${response.status}`);
-    }
-    const aiData = await response.json();
-    const content = aiData.choices?.[0]?.message?.content || "";
+    const content = await generateFreeTierText({ system: SYSTEM_BASE, prompt, maxOutputTokens: 4000 });
     return new Response(JSON.stringify({ content }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
+    if (e instanceof FreeTierAIError) return freeTierErrorResponse(e, corsHeaders);
     console.error("student-ai-tool error:", e);
     return new Response(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }), {
       status: 500,

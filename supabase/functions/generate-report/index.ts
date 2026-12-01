@@ -1,5 +1,6 @@
  import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+ import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
  
  const corsHeaders = {
    "Access-Control-Allow-Origin": "*",
@@ -177,11 +178,6 @@ const getMaxPagesCount = (kind: string) => kind === 'thesis' ? THESIS_MAX_PAGES_
      if (!ownedReport) return new Response(JSON.stringify({ error: 'Report not found' }), { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
      const newCount = 0;
 
-      const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-      
-      if (!DEEPSEEK_API_KEY) {
-        throw new Error("DeepSeek API key not configured");
-      }
  
      // Scale factor for thesis length. Internship/project cap at 50 pages; thesis can be 150-400.
       const isThesis = reportKind === 'thesis';
@@ -934,18 +930,8 @@ Signature of Candidate: _______________`
      let generatedContent = "";
      
      try {
-        const response = await fetch("https://api.deepseek.com/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${DEEPSEEK_API_KEY}`,
-          },
-          body: JSON.stringify({
-            model: "deepseek-chat",
-            messages: [
-              {
-                role: "system",
-                 content: `You are an expert academic writer creating an internship project report for an Indian university student. Write clear, professional content with formal academic language.
+        generatedContent = await generateFreeTierText({
+          system: `You are an expert academic writer creating an internship project report for an Indian university student. Write clear, professional content with formal academic language.
  
  CRITICAL FORMATTING RULES:
  1. Each section MUST be comprehensive and deeply elaborated with multiple paragraphs. Write MORE content than requested - aim for the upper end of word counts.
@@ -956,35 +942,15 @@ Signature of Candidate: _______________`
  6. Write naturally flowing academic prose without any instruction markers
  7. Include real-world examples, statistics, and industry references to make content richer
  8. Each paragraph should be at least 4-5 sentences long for depth and substance
- 9. Use transitional phrases between paragraphs for smooth flow`
-              },
-              {
-                role: "user",
-                content: chapterPrompt + (body.preferences?.includeAppendix === false ? "\nDo not add appendices." : "") + (Array.isArray(body.preferences?.customToc) ? "\nUse these report section titles and items: " + JSON.stringify(body.preferences.customToc).slice(0, 6000) : "")
-              }
-            ],
-            max_tokens: 8000,
-            temperature: 0.7,
-          }),
+ 9. Use transitional phrases between paragraphs for smooth flow`,
+          prompt: chapterPrompt + (body.preferences?.includeAppendix === false ? "\nDo not add appendices." : "") + (Array.isArray(body.preferences?.customToc) ? "\nUse these report section titles and items: " + JSON.stringify(body.preferences.customToc).slice(0, 6000) : ""),
+          maxOutputTokens: 8000,
+          temperature: 0.7,
           signal: controller.signal,
         });
  
        clearTimeout(timeoutId);
  
-        if (!response.ok) {
-          const errorText = await response.text();
-          console.error("DeepSeek API error:", response.status, errorText);
-          if (response.status === 402 || /insufficient/i.test(errorText)) {
-            return new Response(
-              JSON.stringify({ error: "Report writing is temporarily unavailable. Please try again later.", code: "ai_unavailable" }),
-              { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-            );
-          }
-          throw new Error(`DeepSeek API error: ${response.status}`);
-        }
- 
-       const data = await response.json();
-       generatedContent = data.choices[0]?.message?.content || "";
 
         // Clean up any markers or formatting artifacts from the output
         generatedContent = generatedContent.replace(/\(In-Depth\)/gi, '');
@@ -1043,6 +1009,7 @@ Signature of Candidate: _______________`
        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
      );
    } catch (error) {
+     if (error instanceof FreeTierAIError) return freeTierErrorResponse(error, corsHeaders, true);
      console.error("Generate report error:", error);
      return new Response(
        JSON.stringify({ error: error instanceof Error ? error.message : "Failed to generate report" }),

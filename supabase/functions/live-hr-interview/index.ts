@@ -1,42 +1,12 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-async function callDeepSeek(apiKey: string, messages: any[]) {
-  const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "deepseek-chat",
-      messages,
-      response_format: { type: "json_object" },
-      temperature: 0.7,
-    }),
-  });
-
-  if (!response.ok) {
-    const t = await response.text();
-    console.error("DeepSeek error:", response.status, t);
-    if (response.status === 429) {
-      throw new Error("RATE_LIMIT");
-    }
-    if (response.status === 401 || response.status === 402) {
-      throw new Error("AUTH_OR_PAYMENT");
-    }
-    throw new Error(`DeepSeek API error: ${response.status}`);
-  }
-
-  const data = await response.json();
-  const content = data.choices?.[0]?.message?.content || "{}";
-  return JSON.parse(content);
-}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -56,8 +26,6 @@ serve(async (req) => {
     }
 
     const { action, role, questionCount, answers, questions } = await req.json();
-    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    if (!DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY not configured");
 
     // Server-side credit enforcement: charge one credit per session, on question generation.
     if (action === "generate_questions") {
@@ -73,7 +41,7 @@ serve(async (req) => {
       }
     }
 
-    let messages: any[];
+    let messages: { role: string; content: string }[];
 
     if (action === "generate_questions") {
       const count = Math.min(questionCount || 25, 30);
@@ -107,26 +75,16 @@ serve(async (req) => {
       throw new Error("Invalid action");
     }
 
-    const result = await callDeepSeek(DEEPSEEK_API_KEY, messages);
+    const content = await generateFreeTierText({ system: messages[0].content, prompt: messages[1].content, maxOutputTokens: 4000, json: true });
+    const result = JSON.parse(content);
 
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
+    if (e instanceof FreeTierAIError) return freeTierErrorResponse(e, corsHeaders);
     console.error("live-hr-interview error:", e);
     const msg = e instanceof Error ? e.message : String(e);
-    if (msg === "RATE_LIMIT") {
-      return new Response(
-        JSON.stringify({ error: "Rate limit reached. Please wait a moment and try again." }),
-        { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
-    }
-    if (msg === "AUTH_OR_PAYMENT") {
-      return new Response(
-        JSON.stringify({ error: "DeepSeek API key invalid or out of credits. Please check your DeepSeek account." }),
-        { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
-    }
     return new Response(JSON.stringify({ error: msg }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
