@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { functionError } from "@/lib/functionError";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -439,7 +440,7 @@ const Index = () => {
       const { data, error } = await supabase.functions.invoke("college-finder", {
         body: { location: loc, type: cfType },
       });
-      if (error) throw error;
+      if (error) throw await functionError(error);
       if (!data?.success) throw new Error(data?.error || "Search failed");
       setCfItems(data.items || []);
     } catch (e: any) {

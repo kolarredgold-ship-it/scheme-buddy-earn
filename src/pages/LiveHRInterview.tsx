@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { functionError } from "@/lib/functionError";
 import Layout from "@/components/Layout";
 import Seo, { SITE_URL } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -206,7 +207,7 @@ const LiveHRInterview = () => {
 
         body: { action: "generate_questions", role, questionCount: TOTAL_QUESTIONS },
       });
-      if (error) throw error;
+      if (error) throw await functionError(error);
       if (data?.error) throw new Error(data.error);
       setGreeting(data.greeting || `Hello! I'm Priya, HR Manager. Let's begin your interview for the ${role} position.`);
       setQuestions(data.questions || []);
@@ -272,7 +273,7 @@ const LiveHRInterview = () => {
         const { data, error } = await supabase.functions.invoke("live-hr-interview", {
           body: { action: "final_verdict", role, questions, answers: newAnswers },
         });
-        if (error) throw error;
+        if (error) throw await functionError(error);
         if (data?.error) throw new Error(data.error);
         setVerdict(data);
         setPhase("verdict");

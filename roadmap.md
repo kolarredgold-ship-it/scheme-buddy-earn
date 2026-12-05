@@ -1,7 +1,8 @@
 # Free-tier AI generation
-- [ ] Switch reports and user-facing AI tools to a provider's limited free tier without changing user credit allowances or restarting automatic generation.
-- [ ] Request the provider connection, test request/error handling, and deploy after the hosted database is resumed.
-- [ ] Resolve preview deployment failure — blocked by the paused hosted database, not a source compilation error.
+- [x] Prepare reports and user-facing AI tools for Gemini's limited free tier without changing user credit allowances or restarting automatic generation.
+- [x] Connect Gemini, verify a real sample generation and run 24 tests for output/error handling and unchanged report/top-up rules.
+- [ ] Deploy six updated functions and verify signed-in generation — deployment refused while the hosted database is paused; no functions were deployed.
+- [ ] Resolve preview deployment failure in `supabase/functions/mcp/index.ts` — blocked by the same paused hosted database; current source builds are successful.
 
 # Approved SEO corrections
 - [x] Give homepage, login, signup and OAuth consent exactly one descriptive main heading; verified at phone and desktop widths.

@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { ArrowLeft, Download, Sparkles, Loader2, Copy, Crown, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { functionError } from "@/lib/functionError";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { useToolCredits } from "@/hooks/useToolCredits";
@@ -353,7 +354,7 @@ const StudentTool = () => {
       const { data, error } = await supabase.functions.invoke("student-ai-tool", {
         body: { tool: tool.slug, data: form },
       });
-      if (error) throw error;
+      if (error) throw await functionError(error);
       if (data?.error) throw new Error(data.error);
       setOutput(data?.content || "");
       toast.success("Generated! Scroll down to download.");

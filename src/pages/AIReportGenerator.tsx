@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { functionError } from '@/lib/functionError';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -97,7 +98,7 @@ const AIReportGenerator = () => {
         body: { mode: 'quick', course, topic, description },
       });
 
-      if (error) throw error;
+      if (error) throw await functionError(error);
 
       if (data?.content) {
         setGeneratedContent(data.content);

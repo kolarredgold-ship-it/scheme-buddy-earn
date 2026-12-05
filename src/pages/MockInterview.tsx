@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { functionError } from '@/lib/functionError';
 import Layout from '@/components/Layout';
 import Seo, { SITE_URL } from "@/components/Seo";
 import { Button } from '@/components/ui/button';
@@ -120,11 +121,11 @@ const MockInterview = () => {
         const { data: aiData, error: aiError } = await supabase.functions.invoke('mock-interview', {
           body: { action: 'generate-questions', category, subcategory, userId: user?.id },
         });
-        if (aiError) throw aiError;
+        if (aiError) throw await functionError(aiError);
         setQuestions(aiData?.questions || []);
       }
     } catch (error: any) {
-      toast({ title: 'Error', description: 'Failed to load questions.', variant: 'destructive' });
+      toast({ title: 'Error', description: error.message || 'Failed to load questions.', variant: 'destructive' });
     } finally {
       setLoadingQuestions(false);
     }
@@ -224,11 +225,11 @@ const MockInterview = () => {
       const { data, error } = await supabase.functions.invoke('mock-interview', {
         body: { action: 'ask-question', topic, round: interviewRound + 1, userId: user?.id },
       });
-      if (error) throw error;
+      if (error) throw await functionError(error);
       setInterviewQuestion(data?.question || 'Tell me about yourself.');
       setInterviewRound(prev => prev + 1);
     } catch (error: any) {
-      toast({ title: 'Error', description: 'Failed to get question.', variant: 'destructive' });
+      toast({ title: 'Error', description: error.message || 'Failed to get question.', variant: 'destructive' });
     } finally {
       setLoadingQuestion(false);
     }
@@ -250,14 +251,14 @@ const MockInterview = () => {
           userId: user?.id,
         },
       });
-      if (error) throw error;
+      if (error) throw await functionError(error);
       setResult({
         score: data?.score || 0,
         feedback: data?.feedback || '',
         suggestions: data?.suggestions || '',
       });
     } catch (error: any) {
-      toast({ title: 'Error', description: 'Failed to evaluate answer.', variant: 'destructive' });
+      toast({ title: 'Error', description: error.message || 'Failed to evaluate answer.', variant: 'destructive' });
     } finally {
       setEvaluating(false);
     }

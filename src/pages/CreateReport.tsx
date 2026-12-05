@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { functionError } from '@/lib/functionError';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -589,7 +590,7 @@ const CreateReport = () => {
 
         setIsApiCalling(false); // Stop thinking timer
         
-        if (error) throw error;
+        if (error) throw await functionError(error);
         if (data?.code === 'ai_unavailable') {
           unavailableRef.current = true; stoppedRef.current = true;
           toast({ title: 'Temporarily unavailable', description: data.error, variant: 'destructive' });
@@ -717,7 +718,7 @@ const CreateReport = () => {
 
         setIsApiCalling(false); // Stop thinking timer
         
-        if (error) throw error;
+        if (error) throw await functionError(error);
         if (data?.code === 'ai_unavailable') { unavailableRef.current = true; stoppedRef.current = true; return null; }
         if (data?.content) {
           contents.push(data.content);
