@@ -28,7 +28,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const isActive = (path: string) => location.pathname === path;
 
   const navItems = [
-    { path: "/", label: "Schemes", icon: Home },
+    { path: "/", label: "Home", icon: Home },
+    { path: "/jobs", label: "Jobs", icon: Briefcase },
     { path: "/career-program", label: "Career", icon: Briefcase },
     { path: "/ai-tools", label: "Students AI", icon: Sparkles },
     { path: "/subscription", label: "Subscription", icon: Crown },

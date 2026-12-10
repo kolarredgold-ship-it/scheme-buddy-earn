@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { JOB_CATEGORIES, filterJobListings } from "@/lib/jobDiscovery";
 import { supabase } from "@/integrations/supabase/client";
 import { functionError } from "@/lib/functionError";
 import { useAuth } from "@/hooks/useAuth";
@@ -63,14 +64,9 @@ const INDIAN_STATES = [
 ];
 
 const CATEGORY_CHIPS = [
-  { key: "all", label: "All", icon: "🌐", color: "from-slate-500 to-slate-600", bg: "bg-slate-50 border-slate-200 hover:border-slate-400" },
-  { key: "scholarships", label: "Scholarships", icon: "🎓", color: "from-blue-500 to-blue-600", bg: "bg-blue-50 border-blue-200 hover:border-blue-400" },
-  { key: "women_empowerment", label: "Women", icon: "👩", color: "from-pink-500 to-pink-600", bg: "bg-pink-50 border-pink-200 hover:border-pink-400" },
-  { key: "farmers", label: "Farmers", icon: "🌾", color: "from-amber-500 to-amber-600", bg: "bg-amber-50 border-amber-200 hover:border-amber-400" },
-  { key: "employment", label: "Employment", icon: "💼", color: "from-blue-500 to-blue-600", bg: "bg-blue-50 border-blue-200 hover:border-blue-400" },
-  { key: "housing", label: "Housing", icon: "🏠", color: "from-orange-500 to-orange-600", bg: "bg-orange-50 border-orange-200 hover:border-orange-400" },
-  { key: "health", label: "Healthcare", icon: "🏥", color: "from-rose-500 to-rose-600", bg: "bg-rose-50 border-rose-200 hover:border-rose-400" },
-  { key: "business", label: "Entrepreneurs", icon: "🚀", color: "from-amber-500 to-amber-600", bg: "bg-amber-50 border-amber-200 hover:border-amber-400" },
+  { key: "all", label: "All jobs", icon: "💼", bg: "bg-primary/10" },
+  { key: "govt_jobs", label: "Government jobs", icon: "🏛️", bg: "bg-primary/10" },
+  { key: "private_jobs", label: "Private jobs", icon: "💼", bg: "bg-secondary/10" },
 ];
 
 const TAG_COLORS: Record<string, string> = {
@@ -154,11 +150,11 @@ const INTRO_SLIDES = [
   },
   {
     accent: "Discover",
-    title: "2,500+ Schemes",
+    title: "Government & private jobs",
     line2: "Built for Bharat",
-    desc: "Find central & state government scholarships, jobs and welfare programs — with direct apply links and AI-powered search.",
-    cta: "Explore Schemes",
-    to: "#schemes",
+    desc: "Find central & state government jobs and private vacancies — with direct apply links and AI-powered search.",
+    cta: "Explore Jobs",
+    to: "#jobs",
   },
   {
     accent: "Get Hired",
@@ -183,20 +179,24 @@ const SMARTLIO_TABS = [
     key: "higher",
     label: "Higher / Skill Education Learners",
     title: "Plan your higher education",
-    desc: "Compare 10,000+ colleges, discover scholarships and build a skill roadmap that fits your goal.",
-    bullets: ["College & course finder", "Scholarship matcher", "AI study planner"],
+    desc: "Compare 10,000+ colleges, plan your studies and build a skill roadmap that fits your goal.",
+    bullets: ["College & course finder", "SOP generator", "AI study planner"],
   },
   {
     key: "other",
     label: "Other Learners",
     title: "Learn at your own pace",
-    desc: "Free government scheme discovery, career guidance and AI tools open to every learner across India.",
-    bullets: ["2,500+ govt schemes", "AI career counsellor", "Skill-based content library"],
+    desc: "Job discovery, career guidance and AI tools open to every learner across India.",
+    bullets: ["Government & private jobs", "AI career counsellor", "Skill-based content library"],
   },
 ];
 
 const Index = () => {
   const { user } = useAuth();
+  const location = useLocation();
+  useEffect(() => {
+    if (location.pathname === "/jobs") document.getElementById("jobs")?.scrollIntoView();
+  }, [location.pathname]);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const catRailRef = useRef<HTMLDivElement>(null);
   const scrollCatRail = (dir: -1 | 1) =>
@@ -511,7 +511,7 @@ const Index = () => {
   // Server-side filtered + capped fetch — the table has thousands of rows and
   // the homepage only ever renders the first 15, so never pull the whole table.
   const { data: schemes = [], isPending: loading, isError: schemesFailed, refetch: retrySchemes } = useQuery({
-    queryKey: ["home-schemes", activeCategory, selectedState],
+    queryKey: ["home-jobs", activeCategory, selectedState],
     staleTime: 5 * 60 * 1000,
     retry: false,
     refetchOnWindowFocus: false,
@@ -520,13 +520,13 @@ const Index = () => {
         .from("schemes")
         .select("id, title, category, description, image_url, created_at, state, slug")
         .order("created_at", { ascending: false })
-        .limit(60);
+        .limit(60)
+        .in("category", [...JOB_CATEGORIES]);
       if (selectedState !== "all") q = q.in("state", [selectedState, "central"]);
-      if (activeCategory === "employment") q = q.in("category", ["govt_jobs", "private_jobs"]);
-      else if (activeCategory !== "all") q = q.eq("category", activeCategory);
+      if (activeCategory !== "all") q = q.eq("category", activeCategory);
       const { data, error } = await q.abortSignal(AbortSignal.timeout(8000));
       if (error) throw error;
-      return (data as unknown as Scheme[]) ?? [];
+      return filterJobListings((data as unknown as Scheme[]) ?? []);
     },
   });
 
@@ -535,23 +535,23 @@ const Index = () => {
     const q = searchQuery.trim();
     if (q.length < 3) return;
     setSearching(true);
+    setAiSummary("");
     try {
-      const { data, error } = await supabase.functions.invoke("ai-scheme-search", {
-        body: { query: q },
-      });
+      let request = supabase.from("schemes")
+        .select("id, title, category, description, image_url, created_at, state, slug")
+        .in("category", [...JOB_CATEGORIES])
+        .ilike("title", `%${q.replace(/[%_]/g, "")}%`)
+        .order("created_at", { ascending: false }).limit(60);
+      if (selectedState !== "all") request = request.in("state", [selectedState, "central"]);
+      if (activeCategory !== "all") request = request.eq("category", activeCategory);
+      const { data, error } = await request.abortSignal(AbortSignal.timeout(8000));
       if (error) throw error;
-      setAiResults(data.schemes || []);
-      setAiSummary(data.ai_summary || "");
+      setAiResults(filterJobListings((data as unknown as Scheme[]) ?? [], q));
     } catch {
-      const local = schemes.filter(
-        (s) =>
-          s.title.toLowerCase().includes(q.toLowerCase()) ||
-          s.description?.toLowerCase().includes(q.toLowerCase())
-      );
-      setAiResults(local);
-      setAiSummary("");
+      setAiResults(filterJobListings(schemes, q));
     } finally {
       setSearching(false);
+      document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -568,12 +568,12 @@ const Index = () => {
   return (
     <Layout>
       <Seo
-        title="Smartlio — AI Career Tools & Government Schemes"
-        description="Discover Indian government schemes and career programs with Smartlio. Create internship reports, resumes and SOPs, and practise AI mock interviews."
+        title="Smartlio — AI Career Tools & Jobs"
+        description="Discover Indian government and private jobs and career programs with Smartlio. Create internship reports, resumes and SOPs, and practise AI mock interviews."
         path="/"
       />
       <div className="pb-24 md:pb-12 bg-background">
-        <h1 className="sr-only">Smartlio — AI career tools and government schemes</h1>
+        <h1 className="sr-only">Smartlio — AI career tools and jobs</h1>
         {/* HERO — Coursera inspired: search bar + dual promo cards */}
         <section className="bg-background border-b border-border/50">
           <div className="container mx-auto px-5 md:px-8 lg:px-12 pt-6 md:pt-10 pb-8 md:pb-14">
@@ -581,14 +581,14 @@ const Index = () => {
             <div className="mb-6 md:mb-10 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
               <div className="hidden md:flex items-center gap-6 text-sm text-muted-foreground shrink-0">
                 <a href="#tools" className="font-semibold text-foreground hover:text-primary transition-colors">Explore</a>
-                <a href="#schemes" className="hover:text-foreground transition-colors">Schemes</a>
+                <a href="#jobs" className="hover:text-foreground transition-colors">Jobs</a>
                 <Link to="/career-program" className="hover:text-foreground transition-colors">Career</Link>
               </div>
               <div className="relative flex-1 max-w-2xl md:mx-auto w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Search schemes, jobs, AI tools..."
+                  placeholder="Search government and private jobs..."
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
@@ -625,7 +625,7 @@ const Index = () => {
                     Start, switch, or advance your career
                   </h2>
                   <p className="mt-3 sm:mt-4 text-sm md:text-base text-white/85">
-                    Grow with 2,500+ government schemes, AI tools and career programs — built for Bharat.
+                    Grow with Smartlio AI tools, jobs and career programs — built for Bharat.
                   </p>
                   <Link to={user ? "/dashboard" : "/signup"}>
                     <Button size="lg" className="mt-5 sm:mt-6 rounded-full bg-white text-[hsl(212_75%_31%)] hover:bg-white/95 font-bold px-5 sm:px-6 shadow-md gap-2">
@@ -809,17 +809,17 @@ const Index = () => {
 
 
         {/* SCHEMES */}
-        <section id="schemes" className="bg-stone-50/70 border-y border-border/40">
+        <section id="jobs" className="bg-stone-50/70 border-y border-border/40">
           <div className="container mx-auto px-5 md:px-8 lg:px-12 py-10 md:py-14">
             <div className="mb-5">
               <h2
                 className="text-xl md:text-3xl font-extrabold text-foreground"
                 style={{ fontFamily: "Plus Jakarta Sans" }}
               >
-                Explore government schemes
+                Explore government & private jobs
               </h2>
               <p className="text-xs md:text-sm text-muted-foreground mt-1">
-                2,500+ free to browse — no sign-up needed
+                Jobs across India — browse by state and employer type
               </p>
             </div>
 
@@ -833,7 +833,7 @@ const Index = () => {
                   {[...schemes.slice(0, 12), ...schemes.slice(0, 12)].map((s, i) => (
                     <Link
                       key={`${s.id}-${i}`}
-                      to={`/scheme/${s.slug}`}
+                      to={`/job/${s.slug}`}
                       className="shrink-0 w-[260px] rounded-lg border border-blue-200/70 bg-white p-4 hover:shadow-md hover:border-blue-400 transition-all flex flex-col gap-2"
                     >
                       <div className="flex items-center gap-2">
@@ -864,7 +864,7 @@ const Index = () => {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="AI Search: 'free laptop Tamil Nadu'"
+                  placeholder="Search jobs: 'clerk' or 'developer'"
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
@@ -980,7 +980,7 @@ const Index = () => {
               </div>
             ) : schemesFailed ? (
               <div role="alert" className="py-10 text-center space-y-3">
-                <p className="text-sm text-muted-foreground">Schemes are temporarily unavailable. Please try again shortly.</p>
+                <p className="text-sm text-muted-foreground">Jobs are temporarily unavailable. Please try again shortly.</p>
                 <Button variant="outline" onClick={() => retrySchemes()}>Try again</Button>
               </div>
             ) : (
@@ -996,7 +996,7 @@ const Index = () => {
                   {visible.slice(0, 12).map((s) => (
                     <Link
                       key={s.id}
-                      to={`/scheme/${s.slug}`}
+                      to={`/job/${s.slug}`}
                       className="group relative rounded-lg border border-border/70 bg-card p-5 pl-6 transition-all hover:shadow-[0_10px_30px_-12px_rgba(31,95,169,0.35)] hover:border-blue-400 hover:-translate-y-0.5 flex flex-col gap-3 min-h-[150px] overflow-hidden"
                     >
                       <span className="absolute left-0 top-0 h-full w-1 bg-blue-500/70 group-hover:bg-blue-600 transition-colors" />
@@ -1019,7 +1019,7 @@ const Index = () => {
                   ))}
                   {visible.length === 0 && (
                     <div className="col-span-full py-12 text-center text-sm text-muted-foreground">
-                      No schemes match your filters.
+                      No jobs match your filters.
                     </div>
                   )}
                 </div>
@@ -1029,7 +1029,7 @@ const Index = () => {
                   {visible.slice(0, showAllSchemes ? 20 : 8).map((s) => (
                     <Link
                       key={s.id}
-                      to={`/scheme/${s.slug}`}
+                      to={`/job/${s.slug}`}
                       className="relative flex items-start gap-3 rounded-lg border border-border/70 bg-card p-3.5 pl-4 overflow-hidden active:scale-[0.99] transition-transform"
                     >
                       <span className="absolute left-0 top-0 h-full w-1 bg-blue-500/70" />
@@ -1051,7 +1051,7 @@ const Index = () => {
                   ))}
                   {visible.length === 0 && (
                     <div className="py-12 text-center text-sm text-muted-foreground">
-                      No schemes match your filters.
+                      No jobs match your filters.
                     </div>
                   )}
                   {visible.length > 8 && (
@@ -1060,7 +1060,7 @@ const Index = () => {
                       onClick={() => setShowAllSchemes((v) => !v)}
                       className="w-full h-11 rounded-lg border-foreground/15 font-semibold gap-2 mt-1"
                     >
-                      {showAllSchemes ? "Show less" : "Show more schemes"}
+                      {showAllSchemes ? "Show less" : "Show more jobs"}
                       <ChevronRight className={`h-4 w-4 transition-transform ${showAllSchemes ? "-rotate-90" : "rotate-90"}`} />
                     </Button>
                   )}
@@ -1287,7 +1287,7 @@ const Index = () => {
                     "AI tools trained for Indian education context",
                     "Free for every registered student",
                     "Trusted by 50,000+ students nationwide",
-                    "Government Schemes direct apply link",
+                    "Government & private job apply links",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm md:text-base text-foreground">
                       <Check className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
@@ -1351,7 +1351,7 @@ const Index = () => {
               </div>
               <ul className="mt-5 space-y-2.5 text-sm">
                 {[
-                  "Browse 2,500+ schemes",
+                  "Browse government & private jobs",
                   "No apply links",
                   "Try 1 AI tool",
                   "Downloaded reports",
@@ -1384,7 +1384,7 @@ const Index = () => {
               <div className="text-xs text-blue-700 font-semibold mt-1">Billed annually at ₹999</div>
               <ul className="mt-5 space-y-2.5 text-sm">
                 {[
-                  "Browse 2,500+ schemes",
+                  "Browse government & private jobs",
                   "All 19+ AI tools",
                   "3 free AI generations (shared)",
                   "+5 generations per ₹499 top-up",

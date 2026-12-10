@@ -15,72 +15,22 @@ type Faq = { q: string; a: string };
 
 const sections: { id: string; title: string; icon: typeof Landmark; items: Faq[] }[] = [
   {
-    id: "how-schemes-work",
-    title: "How government schemes work on Smartlio",
-    icon: Landmark,
-    items: [
-      {
-        q: "What is Smartlio and what does it do with government schemes?",
-        a: "Smartlio is an Indian edu-tech platform that collects central and state government schemes, scholarships and welfare programmes into one searchable place. Each listing summarises the benefit, who it is meant for, the documents usually asked for, and where to apply on the official government website.",
-      },
-      {
-        q: "Where does the scheme information come from?",
-        a: "Listings are compiled from public government sources and refreshed daily. Scheme summaries are AI-assisted, so always confirm the final details on the official government portal linked on the scheme page before you apply.",
-      },
-      {
-        q: "Does Smartlio process my scheme application or pay the benefit?",
-        a: "No. Smartlio is an information and career-tools platform. Applications are submitted on the official government portal, and the benefit is paid by the concerned government department directly to you. Smartlio never asks for money on behalf of a government scheme.",
-      },
-      {
-        q: "How do I find schemes for my state?",
-        a: "Use the state selector and the category filters on the home page, or type a plain-language question in the search bar (for example: 'scholarship for girl students in Karnataka'). Your state preference is saved for future visits.",
-      },
-    ],
-  },
-  {
-    id: "eligibility",
-    title: "Checking your eligibility",
-    icon: CheckCircle2,
-    items: [
-      {
-        q: "How do I know if I am eligible for a scheme?",
-        a: "Every scheme page has an eligibility section listing the typical conditions — age, income limit, state of residence, caste or category, education level, occupation and gender criteria where they apply. Compare each condition against your documents before you start the application.",
-      },
-      {
-        q: "What documents are usually required?",
-        a: "Most schemes ask for Aadhaar, a recent photograph, a bank passbook or cancelled cheque for direct benefit transfer, an income certificate, a caste or category certificate where relevant, a domicile or residence proof, and education marksheets for scholarships.",
-      },
-      {
-        q: "Can I apply for more than one scheme at a time?",
-        a: "Usually yes, as long as the schemes are not mutually exclusive. Some scholarships specifically state that a student may not receive two government scholarships for the same academic year — check the conditions on the official page.",
-      },
-      {
-        q: "Are there schemes for students, farmers and women specifically?",
-        a: "Yes. Smartlio groups schemes by category — students and scholarships, farmers and agriculture, women and girl child, employment and jobs, health, housing, business loans and senior citizens — so you can browse only what fits you.",
-      },
-    ],
-  },
-  {
-    id: "application-steps",
-    title: "Application steps",
+    id: "ai-tools",
+    title: "AI tools and reports",
     icon: FileText,
     items: [
-      {
-        q: "What are the steps to apply for a scheme?",
-        a: "1) Open the scheme page and read the eligibility conditions. 2) Keep scanned copies of the required documents ready. 3) Click the official apply link on the scheme page. 4) Register or log in on the government portal. 5) Fill the application form and upload documents. 6) Submit and save the application or reference number. 7) Track the status on the same portal.",
-      },
-      {
-        q: "How long does approval take?",
-        a: "It depends entirely on the department and the scheme — some scholarships are processed within a few weeks of the closing date, while housing or loan schemes can take a few months. Smartlio cannot influence or speed up approval.",
-      },
-      {
-        q: "My application was rejected. What should I do?",
-        a: "Check the rejection reason on the government portal. Most rejections are caused by a mismatched name or date of birth across documents, an unreadable upload, or a missing income certificate. Correct the issue and re-apply in the next application window.",
-      },
-      {
-        q: "How do I avoid scheme and job scams?",
-        a: "Genuine government schemes never ask for a registration fee, an agent commission, or your OTP or bank password. Only use the official links shown on the scheme page, and read our blog guides on spotting fake job and data-entry offers.",
-      },
+      { q: "What can I create with Smartlio?", a: "Create internship, project and thesis reports, resumes, cover letters, SOPs and study materials, and practise mock interviews with AI feedback." },
+      { q: "Should I verify AI-generated content?", a: "Yes. Review generated content against your real experience and institution requirements before using it. Note: This is AI-generated updates. Please verify details from official government websites before applying." },
+    ],
+  },
+  {
+    id: "jobs",
+    title: "Government and private jobs",
+    icon: Landmark,
+    items: [
+      { q: "How do I find jobs for my state?", a: "Open Jobs, choose your state, and filter by government or private jobs. Search by a job title such as clerk or developer." },
+      { q: "How do I apply for a job?", a: "Check the listing requirements, prepare the requested documents and use the employer or official application website. Smartlio does not submit applications or guarantee selection." },
+      { q: "How can I avoid job scams?", a: "Verify the employer and application website. Never share an OTP or bank password, and avoid anyone promising guaranteed selection in exchange for payment." },
     ],
   },
   {
@@ -90,11 +40,11 @@ const sections: { id: string; title: string; icon: typeof Landmark; items: Faq[]
     items: [
       {
         q: "Is Smartlio free to use?",
-        a: "Browsing and searching schemes is free. Every AI tool also includes one free generation so you can try it. Pro unlocks full scheme details and higher AI usage limits.",
+        a: "Browsing and searching jobs is free. Every AI tool also includes one free generation so you can try it. Pro unlocks full job details and higher AI usage limits.",
       },
       {
         q: "What does Pro cost?",
-        a: "Pro is ₹83.25 per month, billed annually as ₹999 for one year. You can also buy a ₹499 top-up for extra AI generations at any time without upgrading.",
+        a: "Pro is ₹83.25 per month, billed annually as ₹999 for one year. After activating Pro, you can buy a ₹499 top-up for extra AI generations.",
       },
       {
         q: "How do I pay, and is it secure?",
@@ -137,10 +87,10 @@ const jsonLd = [
 const Faq = () => (
   <Layout>
     <Seo
-      title="Smartlio FAQ: Schemes, Eligibility, Applying & Payment"
-      description="Answers on how government schemes work on Smartlio, who is eligible, the step-by-step application process, Pro pricing at ₹83.25/month and secure Razorpay payments."
+      title="Smartlio FAQ: AI Tools, Jobs & Payment"
+      description="Answers about Smartlio AI tools, reports, government and private job discovery, Pro pricing at ₹83.25/month and secure Razorpay payments."
       path="/faq"
-      keywords="government scheme FAQ, scheme eligibility India, how to apply for government scheme, Smartlio pricing, Smartlio refund"
+      keywords="AI tools FAQ, job search India, internship reports, Smartlio pricing, Smartlio refund"
       jsonLd={jsonLd}
     />
 
@@ -153,8 +103,7 @@ const Faq = () => (
           Frequently asked questions
         </h1>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          Everything about how government schemes work on Smartlio, how to check your eligibility,
-          the steps to apply, and how plans and payments are handled.
+          Answers about AI tools, reports, jobs, plans and payments.
         </p>
         <nav className="mt-5 flex flex-wrap gap-2">
           {sections.map((s) => (

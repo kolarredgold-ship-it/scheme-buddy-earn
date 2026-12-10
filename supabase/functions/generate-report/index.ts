@@ -1,6 +1,7 @@
  import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
  import { generateFreeTierText, FreeTierAIError, freeTierErrorResponse } from "../_shared/free-tier-ai.ts";
+ import { REPORT_OUTPUT_TOKENS, reportRequestWords } from "../_shared/report-request-budget.ts";
  
  const corsHeaders = {
    "Access-Control-Allow-Origin": "*",
@@ -183,16 +184,12 @@ const getMaxPagesCount = (kind: string) => kind === 'thesis' ? THESIS_MAX_PAGES_
       const isThesis = reportKind === 'thesis';
       const thesisScale = isThesis ? Math.max(1, pagesCount / 50) : 1;
       const maxPagesLabel = isThesis ? `${THESIS_MAX_PAGES_COUNT} pages` : `${MAX_PAGES_COUNT} pages`;
-      const scaled = (min: number, max: number) => {
-        const sMin = Math.round(min * thesisScale);
-        const sMax = Math.round(max * thesisScale);
-        return `${sMin}-${sMax}`;
-      };
+      const scaled = (min: number, max: number) => reportRequestWords(min, max, thesisScale);
       const scaledSingle = (target: number) => `${Math.round(target * thesisScale)}`;
       const scaledRange = (target: number, variance: number) => {
         const min = Math.round((target - variance) * thesisScale);
         const max = Math.round((target + variance) * thesisScale);
-        return `${min}-${max}`;
+        return reportRequestWords(target - variance, target + variance, thesisScale);
       };
 
      // Base context for all prompts
@@ -584,8 +581,6 @@ Write clear, professional content with formal academic English. No markers like 
       const thesisPartPrompts: Record<string, Record<string, { label: string; prompt: string }>> = {};
 
       // ===== PROJECT / THESIS specific structures =====
-      if (reportKind !== 'internship') {
-        const isThesis = reportKind === 'thesis';
         const docLabel = isThesis ? 'THESIS / DISSERTATION' : 'PROJECT REPORT';
         const title = internshipTitle;
         const altBase = `Student: ${studentName}, Reg: ${registerNumber}, Course: ${course}
@@ -608,6 +603,7 @@ GLOBAL FORMATTING REQUIREMENTS:
 - ${isThesis ? `Scale chapter depth to approximately ${pagesCount} pages total. Use the expanded word-count targets in each section.` : 'Each chapter starts on a NEW PAGE; keep total within 50 pages.'}
 - No asterisks, no "(In-Depth)" markers, formal academic English.`;
 
+      if (reportKind !== 'internship') {
        const P = (label: string, prompt: string) => ({ label, prompt: `${altBase}\n\n${prompt}` });
 
         chapterPrompts['front'] = P(
@@ -934,7 +930,7 @@ Signature of Candidate: _______________`
           system: `You are an expert academic writer creating an internship project report for an Indian university student. Write clear, professional content with formal academic language.
  
  CRITICAL FORMATTING RULES:
- 1. Each section MUST be comprehensive and deeply elaborated with multiple paragraphs. Write MORE content than requested - aim for the upper end of word counts.
+ 1. Each section MUST be comprehensive and deeply elaborated with multiple paragraphs. Stay within the requested word budget. Cover all headings concisely before elaborating; finish every section and sentence within the response limit.
  2. Use ## for section headers only - NO asterisks, bold, or italic formatting
  3. DO NOT include "(In-Depth)", "(In Deep)", "In-Depth:", or any similar markers in the output
  4. For "Objectives of the Study" section, format as: brief intro sentence followed by bullet points starting with "To study...", "To analyse...", "To experience...", etc.
@@ -944,7 +940,8 @@ Signature of Candidate: _______________`
  8. Each paragraph should be at least 4-5 sentences long for depth and substance
  9. Use transitional phrases between paragraphs for smooth flow`,
           prompt: chapterPrompt + (body.preferences?.includeAppendix === false ? "\nDo not add appendices." : "") + (Array.isArray(body.preferences?.customToc) ? "\nUse these report section titles and items: " + JSON.stringify(body.preferences.customToc).slice(0, 6000) : ""),
-          maxOutputTokens: 8000,
+          maxOutputTokens: REPORT_OUTPUT_TOKENS,
+          preservePartialText: true,
           temperature: 0.7,
           signal: controller.signal,
         });

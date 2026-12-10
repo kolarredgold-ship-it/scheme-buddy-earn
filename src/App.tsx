@@ -17,7 +17,6 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Withdrawals = lazy(() => import("./pages/Withdrawals"));
 const Subscription = lazy(() => import("./pages/Subscription"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
-const AdminSchemes = lazy(() => import("./pages/admin/AdminSchemes"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
 const AdminWithdrawals = lazy(() => import("./pages/admin/AdminWithdrawals"));
 const CreateReport = lazy(() => import("./pages/CreateReport"));
@@ -80,13 +79,13 @@ const App = () => {
               <Route path="/login" element={<Login />} />
               <Route path="/plans" element={<Navigate to="/subscription" replace />} />
               <Route path="/signup" element={<Signup />} />
-              <Route path="/scheme/:slug" element={<SchemeDetail />} />
+              <Route path="/jobs" element={<Index />} />
+              <Route path="/job/:slug" element={<SchemeDetail />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/earnings" element={<Navigate to="/dashboard" replace />} />
               <Route path="/withdrawals" element={<Withdrawals />} />
               <Route path="/subscription" element={<Subscription />} />
               <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/admin/schemes" element={<AdminSchemes />} />
               <Route path="/admin/users" element={<AdminUsers />} />
               <Route path="/admin/withdrawals" element={<AdminWithdrawals />} />
               <Route path="/create-report" element={<CreateReport />} />

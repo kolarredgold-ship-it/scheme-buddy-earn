@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import { filterJobListings, isJobCategory } from "./jobDiscovery";
+
+describe("AI tools and jobs focus", () => {
+  it("keeps government and private jobs but excludes schemes", () => {
+    const listings = [
+      { title: "Government clerk", category: "govt_jobs" },
+      { title: "Private developer", category: "private_jobs" },
+      { title: "Housing benefit", category: "housing" },
+      { title: "Scholarship", category: "scholarships" },
+      { title: "Farmer grant", category: "farmers" },
+    ];
+    expect(filterJobListings(listings).map((item) => item.title)).toEqual(["Government clerk", "Private developer"]);
+    expect(isJobCategory("employment")).toBe(false);
+  });
+  it("searches jobs without returning similarly named schemes", () => {
+    expect(filterJobListings([
+      { title: "Karnataka clerk", category: "govt_jobs" },
+      { title: "Karnataka benefit", category: "housing" },
+      { title: "Designer", description: "Karnataka office", category: "private_jobs" },
+    ], "Karnataka").map((item) => item.title)).toEqual(["Karnataka clerk", "Designer"]);
+  });
+});

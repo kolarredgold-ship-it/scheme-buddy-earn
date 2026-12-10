@@ -37,10 +37,10 @@ const Login = () => {
             <span className="text-primary-foreground font-bold text-2xl" style={{ fontFamily: 'Space Grotesk' }}>T</span>
           </div>
           <h2 className="text-4xl font-extrabold leading-tight max-w-md">Welcome back to Smartlio.</h2>
-          <p className="mt-4 text-lg text-primary-foreground/80 max-w-md">Sign in to explore 7,700+ government schemes &amp; jobs, use AI student tools, and track your referral earnings.</p>
+          <p className="mt-4 text-lg text-primary-foreground/80 max-w-md">Sign in to explore government and private jobs, use AI student tools, and track your referral earnings.</p>
         </div>
         <div className="relative grid grid-cols-3 gap-4 max-w-md">
-          <div><p className="text-3xl font-extrabold">7,700+</p><p className="text-xs text-primary-foreground/70 uppercase tracking-wider">Schemes &amp; Jobs</p></div>
+          <div><p className="text-3xl font-extrabold">7,700+</p><p className="text-xs text-primary-foreground/70 uppercase tracking-wider">Government & Private Jobs</p></div>
           <div><p className="text-3xl font-extrabold">₹83.25</p><p className="text-xs text-primary-foreground/70 uppercase tracking-wider">Per Month</p></div>
           <div><p className="text-3xl font-extrabold">₹400</p><p className="text-xs text-primary-foreground/70 uppercase tracking-wider">Per Referral</p></div>
         </div>
@@ -57,7 +57,7 @@ const Login = () => {
             <span className="text-primary-foreground font-bold text-xl" style={{ fontFamily: 'Space Grotesk' }}>T</span>
           </div>
           <h1 className="text-2xl font-semibold leading-none tracking-tight">Sign in to Smartlio</h1>
-          <CardDescription>Sign in to access schemes, jobs &amp; AI student tools</CardDescription>
+          <CardDescription>Sign in to access jobs &amp; AI student tools</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">

@@ -51,7 +51,7 @@ const Dashboard = () => {
   };
 
   const shareWhatsApp = () => {
-    const msg = `Join Smartlio and access government schemes! Use my referral code: ${profile?.referral_code} to get subscription at just ₹83.25/m! https://smartlio.in`;
+    const msg = `Join Smartlio and access AI tools and jobs! Use my referral code: ${profile?.referral_code} to get subscription at just ₹83.25/m! https://smartlio.in`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
@@ -151,11 +151,11 @@ const Dashboard = () => {
               </CardContent>
             </Card>
           </Link>
-          <Link to="/">
+          <Link to="/jobs">
             <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
               <CardContent className="p-4 flex flex-col items-center justify-center text-center gap-2">
                 <BookOpen className="h-8 w-8 text-primary" />
-                <span className="font-medium text-sm">Browse Schemes</span>
+                <span className="font-medium text-sm">Browse Jobs</span>
               </CardContent>
             </Card>
           </Link>

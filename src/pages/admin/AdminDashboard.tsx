@@ -20,7 +20,7 @@ const AdminDashboard = () => {
 
       const [users, schemes, withdrawals, paid, pendingPay, signupEv, payEv, invEv] = await Promise.all([
         supabase.from("profiles").select("id", { count: "exact", head: true }),
-        supabase.from("schemes").select("id", { count: "exact", head: true }),
+        supabase.from("schemes").select("id", { count: "exact", head: true }).in("category", ["govt_jobs", "private_jobs"]),
         supabase.from("withdrawals").select("id", { count: "exact", head: true }).eq("status", "pending"),
         supabase.from("profiles").select("id", { count: "exact", head: true }).eq("subscription_status", "active"),
         supabase.from("payments").select("id", { count: "exact", head: true }).eq("status", "pending"),
@@ -53,7 +53,7 @@ const AdminDashboard = () => {
     { label: "Total Users", value: stats.users, icon: Users, color: "text-primary", link: "/admin/users" },
     { label: "Paid Users", value: stats.paidUsers, icon: Users, color: "text-secondary", link: "/admin/users" },
     { label: "Pending Payments", value: stats.pendingPayments, icon: IndianRupee, color: "text-accent-foreground", link: "/admin/payments" },
-    { label: "Total Schemes", value: stats.schemes, icon: BookOpen, color: "text-accent", link: "/admin/schemes" },
+    { label: "Total Jobs", value: stats.schemes, icon: BookOpen, color: "text-accent", link: "/jobs" },
     { label: "Pending Withdrawals", value: stats.pendingWithdrawals, icon: Clock, color: "text-destructive", link: "/admin/withdrawals" },
   ];
 
@@ -104,10 +104,10 @@ const AdminDashboard = () => {
               <p className="font-semibold">Payment Approvals</p>
             </Card>
           </Link>
-          <Link to="/admin/schemes">
+          <Link to="/jobs">
             <Card className="hover:shadow-md transition-shadow cursor-pointer p-6 text-center">
               <BookOpen className="h-8 w-8 mx-auto text-primary mb-2" />
-              <p className="font-semibold">Manage Schemes</p>
+              <p className="font-semibold">Browse Jobs</p>
             </Card>
           </Link>
           <Link to="/admin/users">

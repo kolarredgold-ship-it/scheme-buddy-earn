@@ -7,6 +7,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 
+import { JOB_CATEGORIES, isJobCategory } from "@/lib/jobDiscovery";
+
 interface Notification {
   id: string;
   scheme_id: string | null;
@@ -48,6 +50,7 @@ const NotificationBell = () => {
       let query = supabase
         .from("scheme_notifications")
         .select("*, schemes(slug)")
+        .in("category", [...JOB_CATEGORIES])
         .order("created_at", { ascending: false })
         .limit(20);
 
@@ -66,6 +69,7 @@ const NotificationBell = () => {
       .channel("scheme-notifications")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "scheme_notifications" }, (payload) => {
         const newNotif = payload.new as Notification;
+        if (!isJobCategory(newNotif.category)) return;
         // Only show if matches preferences
         if (preferredState && preferredState !== "all" && newNotif.state !== preferredState && newNotif.state !== "central") return;
         if (preferredCategories.length > 0 && !preferredCategories.includes(newNotif.category)) return;
@@ -104,21 +108,21 @@ const NotificationBell = () => {
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Scheme Updates
+            Job Updates
           </SheetTitle>
         </SheetHeader>
         <div className="mt-4 space-y-3 overflow-y-auto max-h-[70vh]">
           {filteredNotifications.length === 0 ? (
             <div className="text-center py-10">
               <Bell className="h-10 w-10 text-muted-foreground/20 mx-auto mb-3" />
-              <p className="text-sm text-muted-foreground">No new scheme updates yet</p>
+              <p className="text-sm text-muted-foreground">No new job updates yet</p>
               <p className="text-xs text-muted-foreground/60 mt-1">Set your preferences to get personalized alerts</p>
             </div>
           ) : (
             filteredNotifications.map((notif) => (
               <Link
                 key={notif.id}
-                to={notif.schemes?.slug ? `/scheme/${notif.schemes.slug}` : "#"}
+                to={notif.schemes?.slug ? `/job/${notif.schemes.slug}` : "#"}
                 onClick={() => setOpen(false)}
                 className="block"
               >

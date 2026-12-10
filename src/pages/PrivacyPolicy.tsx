@@ -14,7 +14,7 @@ const PrivacyPolicy = () => (
         <h2 className="text-lg font-semibold text-foreground">1. Information We Collect</h2>
         <p>We collect personal information like name, email, phone number, and payment details when you register or subscribe to Smartlio.</p>
         <h2 className="text-lg font-semibold text-foreground">2. How We Use Your Information</h2>
-        <p>Your information is used to provide access to government schemes, process payments via Airpay, manage referral earnings, and improve our services.</p>
+        <p>Your information is used to provide access to jobs and AI tools, process payments via Airpay, manage referral earnings, and improve our services.</p>
         <h2 className="text-lg font-semibold text-foreground">3. Payment Security</h2>
         <p>All payments are processed securely through Airpay payment gateway using AES-256-CBC encryption. We do not store your card details.</p>
         <h2 className="text-lg font-semibold text-foreground">4. Data Sharing</h2>

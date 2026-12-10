@@ -16,7 +16,7 @@ const TermsConditions = () => (
         <h2 className="text-lg font-semibold text-foreground">3. Referral Program</h2>
         <p>Users can earn through our 3-level referral system: ₹400 (Level 1), ₹100 (Level 2), ₹50 (Level 3) per successful referral subscription.</p>
         <h2 className="text-lg font-semibold text-foreground">4. Content Accuracy</h2>
-        <p>While we strive to provide accurate scheme information, Smartlio is not responsible for changes in government policies. Always verify with official sources.</p>
+        <p>While we strive to provide accurate job information, Smartlio is not responsible for changes in government policies. Always verify with official sources.</p>
         <h2 className="text-lg font-semibold text-foreground">5. Account Responsibility</h2>
         <p>You are responsible for maintaining the security of your account credentials.</p>
         <h2 className="text-lg font-semibold text-foreground">6. Intellectual Property</h2>

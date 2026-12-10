@@ -25,7 +25,7 @@ const PHONE = "7899666679";
 const PHONE_INTL = "+917899666679";
 
 const highlights = [
-  { icon: Landmark, label: "Government schemes indexed", value: "7,700+" },
+  { icon: Landmark, label: "Job discovery", value: "India" },
   { icon: Sparkles, label: "AI tools for students", value: "20+" },
   { icon: Users, label: "Annual plan price", value: "₹999 (₹83.25/m)" },
   { icon: TrendingUp, label: "SEO blog articles published", value: "500+" },
@@ -42,14 +42,14 @@ const useOfFunds = [
   {
     share: "20%",
     title: "Product & AI infrastructure",
-    body: "AI model usage, scheme-data pipelines, faster mobile experience, and new tools requested by students.",
+    body: "AI model usage, job-data tools, faster mobile experience, and new tools requested by students.",
     icon: Sparkles,
     accent: "bg-blue-600",
   },
   {
     share: "15%",
     title: "Content & SEO engine",
-    body: "Daily scheme updates and SEO articles across states and languages — our lowest-cost, compounding acquisition channel.",
+    body: "Job discovery and SEO articles across states and languages — our lowest-cost, compounding acquisition channel.",
     icon: TrendingUp,
     accent: "bg-green-600",
   },
@@ -65,11 +65,11 @@ const useOfFunds = [
 const marketingPlan = [
   {
     title: "Paid acquisition",
-    body: "Search and social campaigns mapped to high-intent queries such as scholarship, government job and internship report searches.",
+    body: "Search and social campaigns mapped to high-intent queries such as resume, government job and internship report searches.",
   },
   {
     title: "Organic SEO moat",
-    body: "Every scheme and blog page is indexed with canonical tags, sitemap automation and IndexNow submission — traffic that keeps paying back after spend stops.",
+    body: "Job and blog pages use with canonical tags, sitemap automation and IndexNow submission — traffic that keeps paying back after spend stops.",
   },
   {
     title: "Campus & referral growth",
@@ -82,7 +82,7 @@ const marketingPlan = [
 ];
 
 const revenue = [
-  { title: "Pro subscriptions", body: "₹999 per year (₹83.25/month equivalent) unlocking full scheme details and AI tools." },
+  { title: "Pro subscriptions", body: "₹999 per year (₹83.25/month equivalent) unlocking full job details and AI tools." },
   { title: "Credit top-ups", body: "₹499 packs for additional AI tool credits beyond the included quota." },
   { title: "Career Program", body: "Guided work-from-home program with referral payouts that drives retention and virality." },
 ];
@@ -96,9 +96,9 @@ const Investors = () => {
   <Layout>
     <Seo
       title="Smartlio for Sale / Investment | Acquire an Edu-Tech Platform"
-      description="Smartlio — India's schemes discovery & AI career platform — is open to acquisition or strategic investment. Proven product, SEO engine and revenue; the founders seek capital mainly for marketing."
+      description="Smartlio — India's job discovery & AI career platform — is open to acquisition or strategic investment. Proven product, SEO engine and revenue; the founders seek capital mainly for marketing."
       path="/investors"
-      keywords="Smartlio for sale, acquire edu-tech startup India, buy edtech business India, Smartlio investors, invest in Smartlio, government schemes platform acquisition"
+      keywords="Smartlio for sale, acquire edu-tech startup India, buy edtech business India, Smartlio investors, invest in Smartlio, AI career tools platform acquisition"
       jsonLd={[
         {
           "@context": "https://schema.org",
@@ -106,7 +106,7 @@ const Investors = () => {
           name: "Smartlio Investor Relations",
           url: "https://smartlio.in/investors",
           description:
-            "Business model, traction, growth strategy and use of funds for Smartlio, an Indian edu-tech platform for government schemes and AI career tools.",
+            "Business model, traction, growth strategy and use of funds for Smartlio, an Indian edu-tech platform for jobs and AI career tools.",
           about: {
             "@type": "Organization",
             name: "Smartlio",
@@ -137,11 +137,11 @@ const Investors = () => {
       {/* Hero */}
       <p className="text-xs font-semibold uppercase tracking-wider text-primary">Investor Relations</p>
       <h1 className="mt-2 text-2xl md:text-4xl font-bold tracking-tight">
-        Invest in Smartlio — India's schemes discovery and AI career platform
+        Invest in Smartlio — India's job discovery and AI career platform
       </h1>
       <p className="mt-3 text-base leading-relaxed text-muted-foreground max-w-3xl">
         Smartlio (operated by Omlay Technologies, Bengaluru) helps Indian students and citizens
-        discover government schemes and build careers with AI tools. We are raising growth capital,
+        discover government and private jobs and build careers with AI tools. We are raising growth capital,
         with the majority of it directed at marketing and user acquisition to convert an already
         working product and SEO base into national scale.
       </p>
@@ -170,7 +170,7 @@ const Investors = () => {
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground max-w-3xl">
           If you are an investor, ed-tech company or digital business looking to acquire a
-          ready-made Indian edu-tech platform with daily-updated scheme data and AI career tools,
+          ready-made Indian edu-tech platform with job discovery and AI career tools,
           contact us to discuss a full acquisition, majority stake or structured buyout.
         </p>
         <div className="mt-4 flex flex-col sm:flex-row gap-3">
@@ -214,9 +214,9 @@ const Investors = () => {
             <Target className="h-5 w-5 text-primary" />
             <h2 className="mt-3 text-lg font-semibold">The problem</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Thousands of central and state schemes, scholarships and job notifications are spread
+              Government and private job notifications are spread
               across hundreds of government portals. Students in Tier 2 and Tier 3 India miss
-              benefits simply because the information is fragmented, in English, and hard to act on.
+              opportunities simply because the information is fragmented, in English, and hard to act on.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               At the same time, students and early professionals struggle to produce the documents
@@ -233,10 +233,10 @@ const Investors = () => {
             <Sparkles className="h-5 w-5 text-primary" />
             <h2 className="mt-3 text-lg font-semibold">Our solution</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              One mobile-first platform that aggregates and updates schemes daily, explains
+              One mobile-first platform that brings together government and private jobs, explains
               eligibility in plain language, and pairs it with AI tools — internship reports,
               resumes, SOPs, mock interviews, notes and PPTs — that students pay for at an
-              affordable annual price. Smartlio turns scheme discovery and career preparation
+              affordable annual price. Smartlio turns job discovery and career preparation
               from a weeks-long effort into a guided, minutes-long experience.
             </p>
           </CardContent>
@@ -332,7 +332,7 @@ const Investors = () => {
           <li>• Operated by Omlay Technologies, Bengaluru, Karnataka, India.</li>
           <li>• Monthly investor reporting on traffic, signups, subscriptions, CAC and runway.</li>
           <li>• Marketing spend reported channel-by-channel with attribution data.</li>
-          <li>• Smartlio is an independent private platform and is not a government body; scheme information is aggregated from public sources with a verification disclaimer.</li>
+          <li>• Smartlio is an independent private platform and is not a government body; job information is aggregated from public sources with a verification disclaimer.</li>
           <li>
             • Policies:{" "}
             <Link to="/privacy-policy" className="text-primary hover:underline">Privacy</Link>,{" "}

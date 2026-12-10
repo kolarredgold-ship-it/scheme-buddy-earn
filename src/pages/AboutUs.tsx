@@ -8,8 +8,8 @@ import { GraduationCap, Landmark, Sparkles, Briefcase, ShieldCheck, ArrowRight }
 const offerings = [
   {
     icon: Landmark,
-    title: "Government schemes discovery",
-    body: "A searchable database of 2500+ central and state government schemes, scholarships and welfare programs with eligibility, documents and official apply links.",
+    title: "Government & private job discovery",
+    body: "Central and state government jobs and private vacancies with eligibility, documents and official apply links.",
   },
   {
     icon: Sparkles,
@@ -31,17 +31,17 @@ const offerings = [
 const AboutUs = () => (
   <Layout>
     <Seo
-      title="About Smartlio — Government Schemes & AI Career Tools"
-      description="Meet Smartlio, India's platform for government schemes and AI career tools. Build resumes, internship reports and interview skills with our career programs."
+      title="About Smartlio — Jobs & AI Career Tools"
+      description="Meet Smartlio, India's platform for jobs and AI career tools. Build resumes, internship reports and interview skills with our career programs."
       path="/about-us"
-      keywords="about Smartlio, government schemes platform India, AI tools for students, career program"
+      keywords="about Smartlio, jobs platform India, AI tools for students, career program"
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "Organization",
         name: "Smartlio",
         url: "https://smartlio.in",
         description:
-          "Indian edu-tech platform for government scheme discovery, AI student tools and career training.",
+          "Indian edu-tech platform for job discovery, AI student tools and career training.",
         email: "omlaytechnologies@gmail.com",
         telephone: "+91-7899666679",
         address: {
@@ -56,19 +56,17 @@ const AboutUs = () => (
     <div className="container mx-auto px-4 py-8 pb-20 md:pb-12 max-w-4xl">
       <p className="text-xs font-semibold uppercase tracking-wider text-primary">About us</p>
       <h1 className="mt-2 text-2xl md:text-4xl font-bold tracking-tight">
-        Smartlio — government schemes and AI career tools for India
+        Smartlio — jobs and AI career tools for India
       </h1>
       <p className="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
         Smartlio is an Indian edu-tech platform operated by Omlay Technologies, Bengaluru. We help
-        students, job-seekers, farmers, women and every citizen find the government benefits they are
-        entitled to — and give them the AI tools they need to build a career.
+        students and job-seekers find government and private job opportunities — and give them the AI tools they need to build a career.
       </p>
 
       <section className="mt-10">
         <h2 className="text-xl md:text-2xl font-semibold">Our mission</h2>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          Thousands of schemes go unclaimed every year simply because people never hear about them, or
-          cannot decode the eligibility rules. We bridge that gap: one place to discover, understand and
+          Job opportunities can be hard to find and application requirements can be confusing. We bridge that gap: one place to discover, understand and
           apply — in plain language, on a phone, for free.
         </p>
       </section>
@@ -95,11 +93,11 @@ const AboutUs = () => (
         <ol className="mt-4 space-y-3 text-muted-foreground">
           <li className="flex gap-3">
             <span className="h-6 w-6 shrink-0 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">1</span>
-            <span>Search or browse schemes by state, category and beneficiary type — no account needed.</span>
+            <span>Search or browse government and private jobs by state and employer type — no account needed.</span>
           </li>
           <li className="flex gap-3">
             <span className="h-6 w-6 shrink-0 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">2</span>
-            <span>Read simplified eligibility, documents and benefits, then apply on the official portal.</span>
+            <span>Read eligibility, required documents and job details, then apply on the official portal.</span>
           </li>
           <li className="flex gap-3">
             <span className="h-6 w-6 shrink-0 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">3</span>
@@ -117,7 +115,7 @@ const AboutUs = () => (
         <div className="mt-4 flex items-start gap-3 rounded-lg border bg-muted/30 p-4">
           <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Scheme information is aggregated from public government sources and enriched with AI.
+            Job information is aggregated from public government sources and enriched with AI.
             Note: This is AI-generated updates. Please verify details from official government
             websites before applying. Payments are processed securely by Razorpay. Smartlio is not a
             government body and never charges for a government application.

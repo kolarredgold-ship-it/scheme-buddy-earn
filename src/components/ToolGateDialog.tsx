@@ -52,7 +52,7 @@ export default function ToolGateDialog({ reason, onOpenChange, onUpgrade, onTopu
                 <Lock className="h-5 w-5 text-amber-500" /> 🔒 Free Limit Reached
               </DialogTitle>
               <DialogDescription>
-                Upgrade to Premium to continue using this AI tool. You'll get 3 generations for every AI tool plus full access to Government Schemes.
+                Upgrade to Premium to continue using this AI tool. You'll get 3 generations for every AI tool plus full access to job details.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>

@@ -29,12 +29,12 @@ const SAVINGS = ORIGINAL_PRICE - ANNUAL_PRICE;
 const SAVINGS_PCT = Math.round((SAVINGS / ORIGINAL_PRICE) * 100);
 
 const FEATURES: { icon: any; title: string; desc: string }[] = [
-  { icon: Shield, title: "All Government Schemes", desc: "Full details, eligibility & direct apply links" },
+  { icon: Shield, title: "Government & Private Jobs", desc: "Full details, eligibility & direct apply links" },
   { icon: Zap, title: "19+ AI Career Tools", desc: "Resume, Cover Letter, SOP, Flashcards & more" },
   { icon: Rocket, title: "AI Mock & Live HR Interview", desc: "Real-time evaluation with feedback" },
   { icon: Sparkles, title: "3 AI Generations / Tool", desc: "Refill anytime with ₹499 top-up (+3–5 credits)" },
   { icon: TrendingUp, title: "Earn up to ₹400 / Referral", desc: "3-level referral earning system" },
-  { icon: Crown, title: "Priority Notifications", desc: "Be first to know about new schemes" },
+  { icon: Crown, title: "Priority Notifications", desc: "Be first to know about new jobs" },
 ];
 
 const Subscription = () => {
@@ -83,7 +83,7 @@ const Subscription = () => {
               <Crown className="h-10 w-10 text-primary-foreground" />
             </div>
             <h1 className="text-3xl font-extrabold mb-2">You're Premium!</h1>
-            <p className="text-muted-foreground">Enjoy full access to all schemes & AI tools.</p>
+            <p className="text-muted-foreground">Enjoy full access to job details & AI tools.</p>
           </div>
 
           <Card className="mt-6 rounded-2xl border-2 border-primary/30">
@@ -169,7 +169,7 @@ const Subscription = () => {
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-2 bg-gradient-to-br from-foreground via-foreground to-primary bg-clip-text text-transparent">
             Unlock Everything
           </h1>
-          <p className="text-sm md:text-base text-muted-foreground">Full access to schemes, AI tools & career program</p>
+          <p className="text-sm md:text-base text-muted-foreground">Full access to jobs, AI tools & career program</p>
         </div>
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:items-start">
@@ -216,8 +216,8 @@ const Subscription = () => {
                   <p className="text-[10px] text-muted-foreground uppercase tracking-wide">AI Tools</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-lg font-extrabold text-amber-500">800+</p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Schemes</p>
+                  <p className="text-lg font-extrabold text-amber-500">India</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Jobs</p>
                 </div>
               </div>
             </CardContent>

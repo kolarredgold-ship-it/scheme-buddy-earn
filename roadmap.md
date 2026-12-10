@@ -12,7 +12,7 @@
 - [x] Reduce homepage image downloads and startup delay.
 - [x] Cache homepage reads and show a clear failure instead of endless loading.
 - [x] Replace unrestricted interview-bank reads with registered-profile access and verify an existing bank renders while signed in.
-- [ ] Restore live data loading — previous backend availability issue; recheck before reporting.
+- [x] Restore live data loading — real jobs, signed-in report saves and generation are available.
 - [x] Fix report course shortcuts + InternReport.in header.
 
 # InternReport.in feature transfer
@@ -36,3 +36,12 @@
 # Pro before top-ups
 - [x] Require active Pro before credit top-ups in tool prompts, checkout and payment acceptance.
 - [x] Test free and Pro purchase eligibility — five rule tests passed; signed-in free-member upgrade and direct request rejection verified. Pro browser payment remains unverified after temporary session expired.
+
+# AI tools and jobs focus
+- [x] Verify the reported App startup error — no boolean assignment error is present; browser startup and build diagnostics passed.
+- [x] Remove public scheme discovery and navigation; retain government/private jobs without deleting stored data.
+- [x] Update job routes and both sitemaps; deployed live sitemap, verified job details and mobile navigation, and passed job-only tests.
+
+# Long thesis chapter failures
+- [x] Verify and claim the reported long-thesis finding; utils contains no reported number-to-string error.
+- [x] Bound thesis word requests, preserve usable partial prose, fix shared thesis context scope, and deploy generate-report. Thirty targeted tests passed; a signed-in 400-page thesis chapter returned 20,059 characters and persisted after reopening.

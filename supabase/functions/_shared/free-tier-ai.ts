@@ -15,6 +15,8 @@ type GenerationOptions = {
   maxOutputTokens: number;
   temperature?: number;
   json?: boolean;
+  /** Report prose can retain usable output; structured tools must remain strict. */
+  preservePartialText?: boolean;
   signal?: AbortSignal;
 };
 type Runtime = { getEnv: (name: string) => string | undefined; fetch: typeof fetch };
@@ -60,7 +62,7 @@ export async function generateFreeTierText(options: GenerationOptions, runtime =
   if (result.promptFeedback?.blockReason || (candidate?.finishReason && !["STOP", "MAX_TOKENS"].includes(candidate.finishReason))) {
     throw new FreeTierAIError("The AI could not process this request. Please review your details and try again.", 422, "ai_request_blocked");
   }
-  if (candidate?.finishReason === "MAX_TOKENS") {
+  if (candidate?.finishReason === "MAX_TOKENS" && (!options.preservePartialText || options.json)) {
     throw new FreeTierAIError("The generated section was incomplete. Please generate it in smaller parts.", 422, "ai_incomplete");
   }
   const text = candidate?.content?.parts?.filter(part => !part.thought).map(part => part.text ?? "").join("").trim();

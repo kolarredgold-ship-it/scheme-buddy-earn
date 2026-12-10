@@ -44,15 +44,8 @@ const INDIAN_STATES = [
 ];
 
 const CATEGORIES = [
-  { key: "scholarships", label: "🎓 Scholarships" },
-  { key: "farmers", label: "🌾 Farmers" },
-  { key: "sc_st", label: "🏷️ SC/ST" },
-  { key: "minority", label: "🌙 Minority" },
-  { key: "housing", label: "🏠 Housing" },
-  { key: "health", label: "❤️ Health" },
-  { key: "education", label: "📚 Education" },
-  { key: "business", label: "🏢 Business" },
-  { key: "govt_jobs", label: "🏛 Govt Jobs" },
+  { key: "govt_jobs", label: "Government Jobs" },
+  { key: "private_jobs", label: "Private Jobs" },
 ];
 
 interface UserPreferencesProps {
@@ -81,7 +74,7 @@ const UserPreferences = ({ onPreferencesSaved, open: externalOpen, onOpenChange:
         .maybeSingle();
       if (data) {
         setPreferredState(data.preferred_state || "all");
-        setSelectedCategories((data.preferred_categories as string[]) || []);
+        setSelectedCategories(((data.preferred_categories as string[]) || []).filter((category) => CATEGORIES.some((item) => item.key === category)));
       }
     };
     loadPreferences();

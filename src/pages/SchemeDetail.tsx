@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Lock, ExternalLink, ArrowLeft, FileText, CheckCircle, Sparkles, Share2 } from "lucide-react";
 import { toast } from "sonner";
+import { JOB_CATEGORIES } from "@/lib/jobDiscovery";
 
 const SchemeDetail = () => {
   const { slug } = useParams();
@@ -22,9 +23,10 @@ const SchemeDetail = () => {
   useEffect(() => {
     const fetch = async () => {
       if (!slug) return;
-      const { data } = await supabase.from("schemes").select("*").eq("slug", slug).single();
+      try {
+      const { data } = await supabase.from("schemes").select("*").eq("slug", slug).in("category", [...JOB_CATEGORIES]).abortSignal(AbortSignal.timeout(8000)).maybeSingle();
       setScheme(data);
-      setLoading(false);
+      } catch { setScheme(null); } finally { setLoading(false); }
     };
     if (slug) fetch();
   }, [slug]);
@@ -39,10 +41,10 @@ const SchemeDetail = () => {
 
   if (!scheme) return (
     <Layout>
-      <Seo title="Scheme not found — Smartlio" description="This scheme is no longer available." path={`/scheme/${slug ?? ""}`} noindex />
+      <Seo title="Job not found — Smartlio" description="This job is no longer available." path={`/job/${slug ?? ""}`} noindex />
       <div className="container mx-auto px-4 py-20 text-center">
         <Sparkles className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
-        <p className="text-lg text-muted-foreground mb-4">Scheme not found</p>
+        <p className="text-lg text-muted-foreground mb-4">Job not found</p>
         <Link to="/"><Button variant="link" className="gap-1"><ArrowLeft className="h-4 w-4" /> Back to Home</Button></Link>
       </div>
     </Layout>
@@ -57,21 +59,9 @@ const SchemeDetail = () => {
       <Seo
         title={`${scheme.title} — Eligibility & How to Apply`.slice(0, 60)}
         description={(description || `${scheme.title}: eligibility, benefits, documents and application process.`).slice(0, 160)}
-        path={`/scheme/${scheme.slug}`}
+        path={`/job/${scheme.slug}`}
         image={scheme.image_url ?? undefined}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "GovernmentService",
-          name: scheme.title,
-          description,
-          serviceType: scheme.category,
-          areaServed: scheme.state || "India",
-          provider: {
-            "@type": "GovernmentOrganization",
-            name: scheme.state ? `Government of ${scheme.state}` : "Government of India",
-          },
-          url: `https://smartlio.in/scheme/${scheme.slug}`,
-        }}
+
       />
       <div className="container mx-auto px-3 md:px-4 py-4 md:py-8 pb-24 md:pb-10 max-w-3xl lg:max-w-5xl animate-fade-in">
         <div className="flex items-center justify-between mb-4">
@@ -84,7 +74,7 @@ const SchemeDetail = () => {
             className="gap-1.5 rounded-xl"
             onClick={async () => {
               const url = window.location.href;
-              const text = `Check out this scheme: ${scheme.title}`;
+              const text = `Check out this job: ${scheme.title}`;
               if (navigator.share) {
                 try {
                   await navigator.share({ title: scheme.title, text, url });

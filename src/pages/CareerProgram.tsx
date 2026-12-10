@@ -369,7 +369,7 @@ const CareerProgram = () => {
         return (
           <div className="space-y-4">
             <div className="space-y-2">
-              {["Government scheme access", "AI Interview Training", "Internship tools", "Career program access"].map((b, i) => (
+              {["Job details access", "AI Interview Training", "Internship tools", "Career program access"].map((b, i) => (
                 <div key={i} className="flex items-center gap-2 text-sm">
                   <Check className="h-4 w-4 text-secondary shrink-0" />
                   <span>{b}</span>
@@ -547,7 +547,7 @@ const CareerProgram = () => {
             <p className="text-muted-foreground">
               The <strong className="text-foreground">Smartlio Career Program</strong> is a
               performance-based work-from-home opportunity for students and graduates.
-              Promote government schemes and AI career tools in your college / community,
+              Promote jobs and AI career tools in your college / community,
               earn per referral, and unlock a paid internship, job or completion
               certificate once you cross the eligibility bar.
             </p>

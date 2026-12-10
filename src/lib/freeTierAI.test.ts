@@ -29,9 +29,22 @@ describe("free-tier report and tool generation", () => {
     expect(await generateFreeTierText({ ...options, json: true }, { getEnv, fetch: fetcher })).toBe('{"score":7}');
     expect(JSON.parse(fetcher.mock.calls[0][1].body).generationConfig.responseMimeType).toBe("application/json");
   });
-  it("rejects truncated output instead of accepting an incomplete report", async () => {
+  it("rejects truncated output by default for strict tool callers", async () => {
     const fetcher = vi.fn().mockResolvedValue(Response.json({ candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [{ text: "unfinished" }] } }] }));
     await expect(generateFreeTierText(options, { getEnv, fetch: fetcher })).rejects.toMatchObject({ code: "ai_incomplete" });
+  });
+  it("preserves usable report prose at the answer limit without extra credits or calls", async () => {
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [{ text: "Internal reasoning", thought: true }, { text: "## Research design\nUsable thesis section." }] } }] }));
+    expect(await generateFreeTierText({ ...options, preservePartialText: true }, { getEnv, fetch: fetcher })).toBe("## Research design\nUsable thesis section.");
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+  it("never accepts truncated JSON even when partial prose is allowed", async () => {
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [{ text: '{"chapter":' }] } }] }));
+    await expect(generateFreeTierText({ ...options, json: true, preservePartialText: true }, { getEnv, fetch: fetcher })).rejects.toMatchObject({ code: "ai_incomplete" });
+  });
+  it("does not treat empty truncated report output as usable", async () => {
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [] } }] }));
+    await expect(generateFreeTierText({ ...options, preservePartialText: true }, { getEnv, fetch: fetcher })).rejects.toMatchObject({ code: "ai_unavailable" });
   });
   it("sends the report viewer its stop signal on exhausted free quota", async () => {
     const response = freeTierErrorResponse(new FreeTierAIError("Quota reached", 429, "ai_rate_limited"), {}, true);

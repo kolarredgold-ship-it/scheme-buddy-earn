@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Download, ExternalLink, BookOpen, Briefcase, Wand2
 
 const footerLinks = {
   explore: [
-    { label: "Government Schemes", to: "/" },
+    { label: "Government & Private Jobs", to: "/jobs" },
     { label: "AI Tools", to: "/ai-tools" },
     { label: "Career Program", to: "/career-program" },
     { label: "AI Report Generator", to: "/create-report" },
@@ -45,7 +45,7 @@ const Footer = () => {
               <span className="text-xl font-bold text-white tracking-tight">Smartlio</span>
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              India's trusted edu-tech platform for AI-powered career tools, government schemes, and skill-building programs. Free to explore, powerful with Pro.
+              India's trusted edu-tech platform for AI-powered career tools, jobs, and skill-building programs. Free to explore, powerful with Pro.
             </p>
             <div className="flex flex-col gap-2 text-sm text-slate-300">
               <a href="mailto:omlaytechnologies@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
@@ -108,7 +108,7 @@ const Footer = () => {
               <h4 className="font-semibold text-sm mb-2 text-white flex items-center gap-2">
                 <Download className="h-4 w-4 text-orange-500" /> Get Smartlio App
               </h4>
-              <p className="text-xs text-slate-300 mb-3">Access schemes, AI tools & career programs on the go.</p>
+              <p className="text-xs text-slate-300 mb-3">Access jobs, AI tools & career programs on the go.</p>
               <Link to="/install">
                 <button className="w-full text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-md px-3 py-2 transition-colors flex items-center justify-center gap-1.5">
                   Install Now <ExternalLink className="h-3 w-3" />

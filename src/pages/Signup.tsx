@@ -114,7 +114,7 @@ const Signup = () => {
             <span className="text-primary-foreground font-bold text-2xl" style={{ fontFamily: 'Space Grotesk' }}>T</span>
           </div>
           <h2 className="text-4xl font-extrabold leading-tight max-w-md">Join Smartlio in seconds.</h2>
-          <p className="mt-4 text-lg text-primary-foreground/85 max-w-md">Get 1 free AI generation per tool, browse 7,700+ government schemes &amp; jobs, and earn ₹400 per Premium referral.</p>
+          <p className="mt-4 text-lg text-primary-foreground/85 max-w-md">Get 1 free AI generation per tool, browse government and private jobs, and earn ₹400 per Premium referral.</p>
           <ul className="mt-8 space-y-3 text-primary-foreground/90 text-sm">
             <li className="flex items-center gap-2">✓ 1 free AI generation per tool</li>
             <li className="flex items-center gap-2">✓ Premium at ₹83.25/month (billed annually)</li>
@@ -135,7 +135,7 @@ const Signup = () => {
             <span className="text-primary-foreground font-bold text-xl" style={{ fontFamily: 'Space Grotesk' }}>T</span>
           </div>
           <h1 className="text-2xl font-semibold leading-none tracking-tight">Create your Smartlio account</h1>
-          <CardDescription>Free to join — schemes, jobs &amp; AI student tools</CardDescription>
+          <CardDescription>Free to join — jobs &amp; AI student tools</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignup} className="space-y-4">

@@ -11,6 +11,7 @@ const SUPABASE_ANON_KEY =
 
 const STATIC_ROUTES: { path: string; priority: string; changefreq: string }[] = [
   { path: "/", priority: "1.0", changefreq: "daily" },
+  { path: "/jobs", priority: "0.9", changefreq: "daily" },
   { path: "/blog", priority: "0.9", changefreq: "daily" },
   { path: "/career-program", priority: "0.9", changefreq: "weekly" },
   { path: "/ai-tools", priority: "0.9", changefreq: "weekly" },
@@ -68,8 +69,9 @@ async function main() {
     for (let from = 0; from < 50000; from += pageSize) {
       const to = from + pageSize - 1;
       const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/schemes?select=slug,updated_at&slug=not.is.null&order=updated_at.desc`,
+        `${SUPABASE_URL}/rest/v1/schemes?select=slug,updated_at&category=in.(govt_jobs,private_jobs)&slug=not.is.null&order=updated_at.desc`,
         {
+          signal: AbortSignal.timeout(8000),
           headers: {
             apikey: SUPABASE_ANON_KEY,
             Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
@@ -98,6 +100,7 @@ async function main() {
       const res = await fetch(
         `${SUPABASE_URL}/rest/v1/blogs?select=slug,updated_at&status=eq.published&slug=not.is.null&order=published_at.desc`,
         {
+          signal: AbortSignal.timeout(8000),
           headers: {
             apikey: SUPABASE_ANON_KEY,
             Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
@@ -132,7 +135,7 @@ async function main() {
     .map((s) => {
       const lastmod = s.updated_at ? s.updated_at.split("T")[0] : null;
       return `  <url>
-    <loc>${SITE_URL}/scheme/${escapeXml(s.slug)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
+    <loc>${SITE_URL}/job/${escapeXml(s.slug)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>`;
