@@ -6,6 +6,6 @@
 - Report chapter requests claim allowance by an owned report ID through an idempotent RPC, so retries and resumed parts do not consume additional report credits.
 - Top-up eligibility is checked in shared purchase controls and at order creation, with a payment-table trigger as the final backstop against bypasses.
 - Blog and scheme detail metadata use the shared Helmet-backed Seo component so canonical, social tags and structured data are cleaned up on navigation; static HTML remains the non-JavaScript crawler fallback.
-- Report and user-facing tool inference share a server-only connector adapter with bounded output, structured JSON support and explicit quota failures, so provider migration does not fork prompts or silently invoke paid fallbacks.
+- Report and user-facing tool inference share a server-only DeepSeek adapter with bounded output, strict JSON and explicit quota failures; legacy helper exports are compatibility aliases so deployed callers retain identical error and credit behavior.
 - Public jobs reuse existing employment records, filtered by the shared job-category predicate; non-job scheme routes are unavailable, preserving stored data without exposing scheme discovery.
 - Report prose retains nonempty token-limited answers and caps per-request word ranges; JSON tools remain strict, so report retries do not discard usable chapters or alter credit claims.

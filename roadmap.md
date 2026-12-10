@@ -1,7 +1,7 @@
-# Free-tier AI generation
+# Previous free-tier AI generation (superseded by DeepSeek)
 - [x] Prepare reports and user-facing AI tools for Gemini's limited free tier without changing user credit allowances or restarting automatic generation.
 - [x] Connect Gemini, verify a real sample generation and run 24 tests for output/error handling and unchanged report/top-up rules.
-- [ ] Deploy six updated functions and verify signed-in generation — deployment refused while the hosted database is paused; no functions were deployed.
+- [x] Superseded by DeepSeek: all six functions deployed successfully and a signed-in thesis chapter generated and reopened.
 - [ ] Resolve preview deployment failure in `supabase/functions/mcp/index.ts` — blocked by the same paused hosted database; current source builds are successful.
 
 # Approved SEO corrections
@@ -47,3 +47,8 @@
 - [x] Bound thesis word requests, preserve usable partial prose, fix shared thesis context scope, and deploy generate-report. Thirty targeted tests passed; a signed-in 400-page thesis chapter returned 20,059 characters and persisted after reopening.
 
 - [x] Check alternate report-content generation, quick JSON reports, guided forms, saved-report history, interviews and college finder; preserve partial text only in prose report paths, keeping structured tools strict.
+
+# Switch back to DeepSeek
+- [x] Check the reported App comparison error: no string/number comparison exists at the reported location; homepage renders without an error overlay or runtime errors.
+- [x] Restore DeepSeek-only reports and AI tools while preserving long-report safeguards and user credit rules; checked all six generation functions, existing job search/sync, blog/interview-bank generation and stock-image functions.
+- [x] Deploy all six affected functions; 15 targeted tests passed; a real 400-page thesis chapter generated 50,544 characters and reopened with two saved chapter controls.
