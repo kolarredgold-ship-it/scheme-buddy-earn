@@ -45,3 +45,5 @@
 # Long thesis chapter failures
 - [x] Verify and claim the reported long-thesis finding; utils contains no reported number-to-string error.
 - [x] Bound thesis word requests, preserve usable partial prose, fix shared thesis context scope, and deploy generate-report. Thirty targeted tests passed; a signed-in 400-page thesis chapter returned 20,059 characters and persisted after reopening.
+
+- [x] Check alternate report-content generation, quick JSON reports, guided forms, saved-report history, interviews and college finder; preserve partial text only in prose report paths, keeping structured tools strict.

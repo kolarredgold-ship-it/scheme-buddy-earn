@@ -174,7 +174,7 @@ Generate the BIBLIOGRAPHY only. It MUST fit on a single page (maximum 12-15 refe
       prompt = chapterPrompts[chapter] || chapterPrompts['1'];
     }
 
-    const raw = await generateFreeTierText({ system: systemPrompt, prompt, maxOutputTokens: 8000, json: mode === "quick" });
+    const raw = await generateFreeTierText({ system: systemPrompt, prompt, maxOutputTokens: 8000, json: mode === "quick", preservePartialText: mode !== "quick" });
 
     if (mode === "quick") {
       let content;
