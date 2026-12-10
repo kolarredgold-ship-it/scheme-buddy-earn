@@ -52,3 +52,7 @@
 - [x] Check the reported App comparison error: no string/number comparison exists at the reported location; homepage renders without an error overlay or runtime errors.
 - [x] Restore DeepSeek-only reports and AI tools while preserving long-report safeguards and user credit rules; checked all six generation functions, existing job search/sync, blog/interview-bank generation and stock-image functions.
 - [x] Deploy all six affected functions; 15 targeted tests passed; a real 400-page thesis chapter generated 50,544 characters and reopened with two saved chapter controls.
+
+# Selected security findings
+- [x] Load current scan results and check the reported utility error; no React.onOpenChange reference exists in the utility.
+- [ ] Fix and verify only selected security findings — awaiting the user’s selection between unrestricted record reads and public image-file listing.
