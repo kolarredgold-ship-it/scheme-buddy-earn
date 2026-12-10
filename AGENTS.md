@@ -8,4 +8,5 @@
 - Blog and scheme detail metadata use the shared Helmet-backed Seo component so canonical, social tags and structured data are cleaned up on navigation; static HTML remains the non-JavaScript crawler fallback.
 - Report and user-facing tool inference share a server-only DeepSeek adapter with bounded output, strict JSON and explicit quota failures; legacy helper exports are compatibility aliases so deployed callers retain identical error and credit behavior.
 - Public jobs reuse existing employment records, filtered by the shared job-category predicate; non-job scheme routes are unavailable, preserving stored data without exposing scheme discovery.
+- Public record reads are restricted to job categories by row-level security and by privileged search and indexing functions; existing administrator access stays intact so hidden records remain manageable without public exposure.
 - Report prose retains nonempty token-limited answers and caps per-request word ranges; JSON tools remain strict, so report retries do not discard usable chapters or alter credit claims.

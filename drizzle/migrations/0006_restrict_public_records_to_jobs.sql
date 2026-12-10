@@ -1,0 +1,2 @@
+ALTER POLICY "Anyone can view schemes" ON public.schemes TO anon, authenticated USING (category IN ('govt_jobs', 'private_jobs'));
+COMMENT ON POLICY "Anyone can view schemes" ON public.schemes IS 'Public discovery is limited to government and private jobs; existing administrator policy retains access to all records.';

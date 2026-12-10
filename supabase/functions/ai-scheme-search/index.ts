@@ -71,7 +71,8 @@ Deno.serve(async (req) => {
     // Step 2: Search local database first
     let dbQuery = supabase
       .from("schemes")
-      .select("id, title, category, description, state, image_url, eligibility, tags, beneficiary_type, slug, apply_link, source_website");
+      .select("id, title, category, description, state, image_url, eligibility, tags, beneficiary_type, slug, apply_link, source_website")
+      .in("category", ["govt_jobs", "private_jobs"]);
 
     if (searchState) {
       dbQuery = dbQuery.eq("state", searchState);
@@ -152,14 +153,14 @@ Deno.serve(async (req) => {
           messages: [
             {
               role: "system",
-              content: `You are an expert on Indian government schemes and welfare programs. 
-Given a user query, find real Indian government schemes that match.
+content: `You are an expert on Indian government and private jobs.
+Given a user query, find real Indian job listings that match. Never return welfare schemes or benefits.
 
 For each scheme, provide:
 - title: Official scheme name
 - description: 2-3 sentence description
 - eligibility: Who can apply
-- category: One of [scholarships, farmers, sc_st, minority, women_empowerment, housing, health, education, business, govt_jobs, private_jobs]
+- category: One of [govt_jobs, private_jobs]
 - state: Indian state in snake_case or "central" for central govt schemes
 - apply_link: The OFFICIAL government website URL where users can apply. This is MANDATORY. Use the actual .gov.in or .nic.in portal URL. If you're not 100% sure of the exact apply URL, provide the department's official website URL instead.
 - department_website: The official department/ministry website URL (e.g., https://pmkisan.gov.in, https://scholarships.gov.in)
@@ -169,9 +170,9 @@ For each scheme, provide:
 Return ONLY valid JSON array with 3-8 schemes:
 [{"title": "...", "description": "...", "eligibility": "...", "category": "...", "state": "...", "apply_link": "...", "department_website": "...", "documents": "...", "beneficiary_type": "..."}]
 
-IMPORTANT: Only include REAL government schemes. Do not make up fictional schemes. The apply_link MUST be a real government URL.`
+IMPORTANT: Only include REAL government or private jobs. Do not make up fictional listings. The apply_link MUST be a real official recruitment URL.`
             },
-            { role: "user", content: `Find Indian government schemes for: "${query}"` }
+            { role: "user", content: `Find Indian government and private jobs for: "${query}"` }
           ],
           temperature: 0.2,
         }),
@@ -197,11 +198,13 @@ IMPORTANT: Only include REAL government schemes. Do not make up fictional scheme
     const storedSchemes: any[] = [];
     for (const scheme of aiSchemes) {
       if (!scheme.title || !scheme.description || !scheme.category) continue;
+      if (!["govt_jobs", "private_jobs"].includes(scheme.category)) continue;
 
       // Check if scheme already exists by title
       const { data: existing } = await supabase
         .from("schemes")
         .select("id, slug, apply_link, source_website")
+        .in("category", ["govt_jobs", "private_jobs"])
         .ilike("title", scheme.title)
         .limit(1);
 

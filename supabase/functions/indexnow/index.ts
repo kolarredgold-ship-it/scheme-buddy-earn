@@ -37,14 +37,14 @@ Deno.serve(async (req) => {
 
       const [{ data: blogs }, { data: schemes }] = await Promise.all([
         supabase.from("blogs").select("slug").eq("status", "published").gte("published_at", since).limit(5000),
-        supabase.from("schemes").select("slug").not("slug", "is", null).gte("updated_at", since).limit(5000),
+        supabase.from("schemes").select("slug").in("category", ["govt_jobs", "private_jobs"]).not("slug", "is", null).gte("updated_at", since).limit(5000),
       ]);
 
       urls = [
         `${SITE_URL}/`,
         `${SITE_URL}/blog`,
         ...(blogs || []).map((b: { slug: string }) => `${SITE_URL}/blog/${b.slug}`),
-        ...(schemes || []).map((s: { slug: string }) => `${SITE_URL}/scheme/${s.slug}`),
+        ...(schemes || []).map((s: { slug: string }) => `${SITE_URL}/job/${s.slug}`),
       ].slice(0, MAX_URLS);
     }
 

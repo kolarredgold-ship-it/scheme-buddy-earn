@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { filterJobListings, isJobCategory } from "./jobDiscovery";
 
 describe("AI tools and jobs focus", () => {
+  it("allows exactly the two publicly readable job categories", () => {
+    expect(["govt_jobs", "private_jobs", "scholarships", "housing", "employment", "", "GOVT_JOBS"].filter(isJobCategory)).toEqual(["govt_jobs", "private_jobs"]);
+  });
   it("keeps government and private jobs but excludes schemes", () => {
     const listings = [
       { title: "Government clerk", category: "govt_jobs" },

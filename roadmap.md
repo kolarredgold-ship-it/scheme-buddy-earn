@@ -55,4 +55,5 @@
 
 # Selected security findings
 - [x] Load current scan results and check the reported utility error; no React.onOpenChange reference exists in the utility.
-- [ ] Fix and verify only selected security findings — awaiting the user’s selection between unrestricted record reads and public image-file listing.
+- [x] Restrict public record reads to government/private jobs; preserve the existing admin policy and all stored data. Verified anonymous and signed-in direct reads return zero non-job records and real job detail pages still open. Three tests passed; the selected finding is no longer active.
+- [x] Check startup: no number/string assignment exists; browser renders without runtime errors or an error overlay. Public image-file listing remains unchanged.
