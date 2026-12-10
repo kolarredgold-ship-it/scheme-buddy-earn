@@ -40,6 +40,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           body_markdown: string
@@ -110,6 +111,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           college?: string | null
           course?: string | null
@@ -155,6 +157,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           application_type?: string
           created_at?: string
@@ -183,6 +186,7 @@ export type Database = {
           question: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category: string
@@ -218,6 +222,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -267,6 +272,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -313,6 +319,7 @@ export type Database = {
           id: string
           order_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           ap_transaction_id: string
@@ -351,6 +358,7 @@ export type Database = {
           user_id: string
           wallet_balance: number
         }
+        ComputedFields: never
         Insert: {
           ai_credits?: number
           bank_account_holder?: string | null
@@ -401,6 +409,7 @@ export type Database = {
           promoted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           promoted_at?: string
@@ -421,6 +430,7 @@ export type Database = {
           report_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           form_data?: Json | null
@@ -440,14 +450,14 @@ export type Database = {
       reports: {
         Row: {
           academic_year: string | null
-          chapter_content: Json
+          chapter_content: NonNullable<Json>
           college_name: string | null
           company_location: string | null
           company_name: string | null
           course: string | null
           created_at: string
           download_count: number
-          form_data: Json
+          form_data: NonNullable<Json>
           guide_name: string | null
           id: string
           internship_duration: string | null
@@ -465,16 +475,17 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           academic_year?: string | null
-          chapter_content?: Json
+          chapter_content?: NonNullable<Json>
           college_name?: string | null
           company_location?: string | null
           company_name?: string | null
           course?: string | null
           created_at?: string
           download_count?: number
-          form_data?: Json
+          form_data?: NonNullable<Json>
           guide_name?: string | null
           id?: string
           internship_duration?: string | null
@@ -494,14 +505,14 @@ export type Database = {
         }
         Update: {
           academic_year?: string | null
-          chapter_content?: Json
+          chapter_content?: NonNullable<Json>
           college_name?: string | null
           company_location?: string | null
           company_name?: string | null
           course?: string | null
           created_at?: string
           download_count?: number
-          form_data?: Json
+          form_data?: NonNullable<Json>
           guide_name?: string | null
           id?: string
           internship_duration?: string | null
@@ -531,6 +542,7 @@ export type Database = {
           state: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -578,6 +590,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apply_link?: string | null
           beneficiary_type?: string | null
@@ -625,6 +638,7 @@ export type Database = {
           source: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_name: string
@@ -653,6 +667,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -682,6 +697,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits?: number
@@ -709,6 +725,7 @@ export type Database = {
           type: Database["public"]["Enums"]["transaction_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -736,6 +753,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -760,6 +778,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -785,6 +804,7 @@ export type Database = {
           updated_at: string
           utr_number: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -828,6 +848,7 @@ export type Database = {
           user_id: string
           utr_number: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bank_account_holder?: string | null
@@ -875,15 +896,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      canonical_tool_keys: { Args: never; Returns: string[] }
+      canonical_tool_keys: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       claim_report_generation: { Args: { _report_id: string }; Returns: Json }
       consume_tool_credit: {
         Args: { _meta?: Json; _tool_key: string }
         Returns: Json
       }
-      expire_lapsed_subscriptions: { Args: never; Returns: number }
-      generate_referral_code: { Args: never; Returns: string }
-      get_cron_secret: { Args: never; Returns: string }
+      expire_lapsed_subscriptions: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      generate_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_cron_secret: { Args: Record<PropertyKey, never>; Returns: string }
       get_user_referral_code: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
