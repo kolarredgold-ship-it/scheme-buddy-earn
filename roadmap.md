@@ -65,4 +65,5 @@
 - [x] Confirm pending signup means registration was not completed, not pending Pro payment or account approval.
 - [x] Confirm one incomplete-registration reminder after 24 hours, only for opted-in visitors who have not completed registration.
 - [x] Check the newly reported utils.ts unknown-object error: current code only merges typed class inputs; direct utility check passes and build reports OK.
-- [ ] Add welcome and incomplete-registration messaging — waits on connection access, visitor opt-in/phone collection, and Meta-approved templates. No messages have been sent.
+- [ ] Add welcome and incomplete-registration messaging, including secure pre-registration capture — waits on connection access and Meta-approved templates. No messages have been sent.
+- [x] Add optional Indian phone collection and unchecked WhatsApp consent to signup account metadata. Five tests passed; browser checked consent validation and signup payload with mocked signup requests on desktop/mobile. No real registration or sending was tested.

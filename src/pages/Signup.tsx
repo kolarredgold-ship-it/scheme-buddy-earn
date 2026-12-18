@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
+import { whatsappSignupDetails } from "@/lib/whatsappSignup";
 import { Eye, EyeOff, ArrowLeft } from "lucide-react";
 
 const getPasswordStrength = (password: string) => {
@@ -27,6 +28,8 @@ const getPasswordStrength = (password: string) => {
 const Signup = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsappPhone, setWhatsappPhone] = useState("");
+  const [whatsappOptIn, setWhatsappOptIn] = useState(false);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [referralCode, setReferralCode] = useState("");
@@ -72,6 +75,13 @@ const Signup = () => {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    let whatsappDetails: ReturnType<typeof whatsappSignupDetails>;
+    try {
+      whatsappDetails = whatsappSignupDetails(whatsappPhone, whatsappOptIn);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Please check your WhatsApp details.");
+      return;
+    }
     if (!password) {
       toast.error("Please enter a password");
       return;
@@ -90,6 +100,7 @@ const Signup = () => {
       options: {
         data: {
           name,
+          ...whatsappDetails,
           referred_by: referralCode.trim().toUpperCase() || undefined,
         },
       },
@@ -157,6 +168,26 @@ const Signup = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
+            </div>
+            <div className="space-y-3 rounded-lg border border-border bg-muted/30 p-3">
+              <div className="space-y-2">
+                <label htmlFor="signup-whatsapp" className="text-sm font-medium">WhatsApp number (optional)</label>
+                <Input
+                  id="signup-whatsapp"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="10-digit Indian mobile number"
+                  value={whatsappPhone}
+                  onChange={(e) => setWhatsappPhone(e.target.value)}
+                  aria-describedby="signup-whatsapp-info"
+                />
+                <p id="signup-whatsapp-info" className="text-xs text-muted-foreground">India (+91). You can sign up without a WhatsApp number.</p>
+              </div>
+              <label className="flex items-start gap-2 text-sm leading-relaxed">
+                <input type="checkbox" checked={whatsappOptIn} onChange={(e) => setWhatsappOptIn(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-primary" />
+                <span>I agree to receive a signup welcome message and one reminder after 24 hours if I haven't completed registration, on WhatsApp.</span>
+              </label>
+              <p className="text-xs text-muted-foreground">Optional. Automatic WhatsApp messages are not active yet.</p>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">Password</label>
