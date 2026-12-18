@@ -59,6 +59,8 @@
 - [x] Check startup: no number/string assignment exists; browser renders without runtime errors or an error overlay. Public image-file listing remains unchanged.
 
 # WhatsApp signup messages
+- [x] Check the newly reported main.tsx undefined-object startup error: the existing root guard handles a missing element; homepage renders without runtime errors or an error overlay and build checks pass.
 - [x] Check the reported NotFound error: current source has no failing overload; the missing-page screen renders without runtime errors or an error overlay.
 - [ ] Link SmartLio AI WhatsApp Business — blocked until the connection owner grants the project owner Can use access under Sharing.
-- [ ] Add welcome and pending-signup messaging — waits on connection access, the pending-signup definition, visitor opt-in/phone collection, and Meta-approved templates. No messages have been sent.
+- [x] Confirm pending signup means registration was not completed, not pending Pro payment or account approval.
+- [ ] Add welcome and incomplete-registration messaging — waits on connection access, reminder timing, visitor opt-in/phone collection, and Meta-approved templates. No messages have been sent.
