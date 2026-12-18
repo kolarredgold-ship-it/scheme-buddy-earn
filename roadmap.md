@@ -63,4 +63,6 @@
 - [x] Check the reported NotFound error: current source has no failing overload; the missing-page screen renders without runtime errors or an error overlay.
 - [ ] Link SmartLio AI WhatsApp Business — blocked until the connection owner grants the project owner Can use access under Sharing.
 - [x] Confirm pending signup means registration was not completed, not pending Pro payment or account approval.
-- [ ] Add welcome and incomplete-registration messaging — waits on connection access, reminder timing, visitor opt-in/phone collection, and Meta-approved templates. No messages have been sent.
+- [x] Confirm one incomplete-registration reminder after 24 hours, only for opted-in visitors who have not completed registration.
+- [x] Check the newly reported utils.ts unknown-object error: current code only merges typed class inputs; direct utility check passes and build reports OK.
+- [ ] Add welcome and incomplete-registration messaging — waits on connection access, visitor opt-in/phone collection, and Meta-approved templates. No messages have been sent.
