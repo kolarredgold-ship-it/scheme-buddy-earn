@@ -57,3 +57,8 @@
 - [x] Load current scan results and check the reported utility error; no React.onOpenChange reference exists in the utility.
 - [x] Restrict public record reads to government/private jobs; preserve the existing admin policy and all stored data. Verified anonymous and signed-in direct reads return zero non-job records and real job detail pages still open. Three tests passed; the selected finding is no longer active.
 - [x] Check startup: no number/string assignment exists; browser renders without runtime errors or an error overlay. Public image-file listing remains unchanged.
+
+# WhatsApp signup messages
+- [x] Check the reported NotFound error: current source has no failing overload; the missing-page screen renders without runtime errors or an error overlay.
+- [ ] Link SmartLio AI WhatsApp Business — blocked until the connection owner grants the project owner Can use access under Sharing.
+- [ ] Add welcome and pending-signup messaging — waits on connection access, the pending-signup definition, visitor opt-in/phone collection, and Meta-approved templates. No messages have been sent.
