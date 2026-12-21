@@ -18,8 +18,8 @@
     "tools": [
       {
         "name": "search_schemes",
-        "title": "Search government schemes and jobs",
-        "description": "Search Smartlio's catalogue of Indian government schemes, scholarships and job notifications by keyword, category and state.",
+        "title": "Search government and private jobs",
+        "description": "Search Smartlio's Indian government and private job notifications by keyword, category and state.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -36,7 +36,7 @@
             "category": {
               "type": "string",
               "minLength": 1,
-              "description": "Category filter, e.g. Education, Employment, Agriculture."
+              "description": "Category filter: govt_jobs or private_jobs."
             },
             "state": {
               "type": "string",
@@ -58,8 +58,8 @@
       },
       {
         "name": "get_scheme",
-        "title": "Get scheme details",
-        "description": "Fetch the full details of one Smartlio scheme or job listing by its slug, including eligibility, documents and the official apply link.",
+        "title": "Get job details",
+        "description": "Fetch the full details of one Smartlio job listing by its slug, including eligibility, documents and the official apply link.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

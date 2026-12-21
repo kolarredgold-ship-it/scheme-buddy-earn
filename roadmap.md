@@ -67,3 +67,8 @@
 - [x] Check the newly reported utils.ts unknown-object error: current code only merges typed class inputs; direct utility check passes and build reports OK.
 - [ ] Add welcome and incomplete-registration messaging, including secure pre-registration capture — waits on connection access and Meta-approved templates. No messages have been sent.
 - [x] Add optional Indian phone collection and unchecked WhatsApp consent to signup account metadata. Five tests passed; browser checked consent validation and signup payload with mocked signup requests on desktop/mobile. No real registration or sending was tested.
+
+## Current icon and legacy job-link fixes
+- [x] Verify supplied app icon, opening screen, and install page; browser checked supplied artwork and both icon dimensions.
+- [x] Restore old job links without exposing non-job records; update search, sharing and AI assistant links. Seven targeted tests passed; browser checked redirect, preserved query/fragment, canonical, reload and missing records with simulated listing data.
+- [x] Check reported App error and verify routes; no reported boolean assignment exists in current App. Assistant manifest regenerated; published endpoint awaits republishing.

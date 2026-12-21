@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Lock, ExternalLink, ArrowLeft, FileText, CheckCircle, Sparkles, Share2 } from "lucide-react";
 import { toast } from "sonner";
-import { JOB_CATEGORIES } from "@/lib/jobDiscovery";
+import { JOB_CATEGORIES, jobPath } from "@/lib/jobDiscovery";
 
 const SchemeDetail = () => {
   const { slug } = useParams();
@@ -59,7 +59,7 @@ const SchemeDetail = () => {
       <Seo
         title={`${scheme.title} — Eligibility & How to Apply`.slice(0, 60)}
         description={(description || `${scheme.title}: eligibility, benefits, documents and application process.`).slice(0, 160)}
-        path={`/job/${scheme.slug}`}
+        path={jobPath(scheme.slug)}
         image={scheme.image_url ?? undefined}
 
       />
@@ -73,7 +73,7 @@ const SchemeDetail = () => {
             size="sm"
             className="gap-1.5 rounded-xl"
             onClick={async () => {
-              const url = window.location.href;
+              const url = new URL(jobPath(scheme.slug), window.location.origin).href;
               const text = `Check out this job: ${scheme.title}`;
               if (navigator.share) {
                 try {

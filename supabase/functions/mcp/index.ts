@@ -59,14 +59,20 @@ function supabaseForUser(ctx) {
 }
 var SITE_URL = "https://smartlio.in";
 
+// src/lib/jobDiscovery.ts
+var JOB_CATEGORIES = ["govt_jobs", "private_jobs"];
+function jobPath(slug) {
+  return `/job/${encodeURIComponent(slug)}`;
+}
+
 // src/lib/mcp/tools/search-schemes.ts
 var search_schemes_default = defineTool({
   name: "search_schemes",
-  title: "Search government schemes and jobs",
-  description: "Search Smartlio's catalogue of Indian government schemes, scholarships and job notifications by keyword, category and state.",
+  title: "Search government and private jobs",
+  description: "Search Smartlio's Indian government and private job notifications by keyword, category and state.",
   inputSchema: {
     query: z.string().trim().min(1).optional().describe("Keyword to match in the title or description."),
-    category: z.string().trim().min(1).optional().describe("Category filter, e.g. Education, Employment, Agriculture."),
+    category: z.string().trim().min(1).optional().describe("Category filter: govt_jobs or private_jobs."),
     state: z.string().trim().min(1).optional().describe("State name, or 'All India' for central schemes."),
     limit: z.number().int().min(1).max(50).default(10).describe("Maximum number of results (1-50).")
   },
@@ -76,7 +82,7 @@ var search_schemes_default = defineTool({
       return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
     }
     const supabase = supabaseForUser(ctx);
-    let q = supabase.from("schemes").select("title, slug, category, state, description, apply_link").eq("is_active", true).limit(limit ?? 10);
+    let q = supabase.from("schemes").select("title, slug, category, state, description, apply_link").eq("is_active", true).in("category", [...JOB_CATEGORIES]).not("slug", "is", null).limit(limit ?? 10);
     if (category) q = q.ilike("category", category);
     if (state) q = q.ilike("state", state);
     if (query) q = q.or(`title.ilike.%${query}%,description.ilike.%${query}%`);
@@ -87,11 +93,11 @@ var search_schemes_default = defineTool({
       category: s.category,
       state: s.state,
       summary: (s.description ?? "").slice(0, 300),
-      url: `${SITE_URL}/scheme/${s.slug}`,
+      url: `${SITE_URL}${jobPath(s.slug)}`,
       apply_link: s.apply_link
     }));
     return {
-      content: [{ type: "text", text: items.length ? JSON.stringify(items, null, 2) : "No matching schemes found." }],
+      content: [{ type: "text", text: items.length ? JSON.stringify(items, null, 2) : "No matching jobs found." }],
       structuredContent: { count: items.length, items }
     };
   }
@@ -102,8 +108,8 @@ import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.28.0";
 import { z as z2 } from "npm:zod@^3.25.76";
 var get_scheme_default = defineTool2({
   name: "get_scheme",
-  title: "Get scheme details",
-  description: "Fetch the full details of one Smartlio scheme or job listing by its slug, including eligibility, documents and the official apply link.",
+  title: "Get job details",
+  description: "Fetch the full details of one Smartlio job listing by its slug, including eligibility, documents and the official apply link.",
   inputSchema: {
     slug: z2.string().trim().min(1).describe("Scheme slug, as returned by search_schemes.")
   },
@@ -113,10 +119,10 @@ var get_scheme_default = defineTool2({
       return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
     }
     const supabase = supabaseForUser(ctx);
-    const { data, error } = await supabase.from("schemes").select("title, slug, category, state, description, eligibility, documents, apply_link, source_website, beneficiary_type, updated_at").eq("slug", slug).maybeSingle();
+    const { data, error } = await supabase.from("schemes").select("title, slug, category, state, description, eligibility, documents, apply_link, source_website, beneficiary_type, updated_at").eq("slug", slug).in("category", [...JOB_CATEGORIES]).maybeSingle();
     if (error) return { content: [{ type: "text", text: error.message }], isError: true };
     if (!data) return { content: [{ type: "text", text: `No scheme found for slug "${slug}".` }], isError: true };
-    const scheme = { ...data, url: `${SITE_URL}/scheme/${data.slug}` };
+    const scheme = { ...data, url: `${SITE_URL}${jobPath(data.slug)}` };
     return {
       content: [{ type: "text", text: JSON.stringify(scheme, null, 2) }],
       structuredContent: { scheme }
@@ -225,7 +231,7 @@ var mcp_default = defineMcp({
   name: "scheme-wealth",
   title: "Scheme Wealth",
   version: "0.1.0",
-  instructions: "Tools for Smartlio (smartlio.in): search Indian government schemes, scholarships and job notifications, read Smartlio career articles, and check the signed-in user's subscription, referral code and AI tool credits. Use search_schemes then get_scheme for full eligibility and apply links.",
+  instructions: "Tools for Smartlio (smartlio.in): search Indian government and private job notifications, read Smartlio career articles, and check the signed-in user's subscription, referral code and AI tool credits. Use search_schemes then get_scheme for full job eligibility and apply links.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated"

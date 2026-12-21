@@ -1,6 +1,7 @@
 import { useEffect, lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate, useLocation, useParams } from "react-router-dom";
+import { legacyJobDestination } from "@/lib/jobDiscovery";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -51,6 +52,12 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+const LegacyJobRedirect = () => {
+  const { slug } = useParams();
+  const { search, hash } = useLocation();
+  return slug ? <Navigate to={legacyJobDestination(slug, search, hash)} replace /> : <NotFound />;
+};
+
 const PageLoader = () => (
   <div className="flex justify-center items-center min-h-[60vh]">
     <div className="h-8 w-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
@@ -81,6 +88,7 @@ const App = () => {
               <Route path="/signup" element={<Signup />} />
               <Route path="/jobs" element={<Index />} />
               <Route path="/job/:slug" element={<SchemeDetail />} />
+              <Route path="/scheme/:slug" element={<LegacyJobRedirect />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/earnings" element={<Navigate to="/dashboard" replace />} />
               <Route path="/withdrawals" element={<Withdrawals />} />

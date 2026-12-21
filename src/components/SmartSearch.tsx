@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
+import { jobPath } from "@/lib/jobDiscovery";
 
 interface SearchResult {
   id: string;
@@ -145,7 +146,7 @@ const SmartSearch = ({ onClose }: SmartSearchProps) => {
             {results.map((scheme) => (
               <Link
                 key={scheme.id}
-                to={`/scheme/${scheme.slug}`}
+                to={jobPath(scheme.slug)}
                 onClick={onClose}
                 className="block"
               >
