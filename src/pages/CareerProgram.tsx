@@ -3,6 +3,9 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import Layout from "@/components/Layout";
+import MemberReferrals from "@/components/MemberReferrals";
+import { useMemberReferrals } from "@/hooks/useMemberReferrals";
+import { referralProgress } from "@/lib/dashboardGenerations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,6 +56,8 @@ const CareerProgram = () => {
   const { user, profile, loading: authLoading } = useAuth();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const referrals = useMemberReferrals();
+  const referralStats = referralProgress(referrals.data?.total ?? 0, referrals.data?.paid ?? 0);
   const [progress, setProgress] = useState<CareerProgress | null>(null);
   const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", course: "", college: "", password: "", referralCode: searchParams.get("ref")?.toUpperCase() || "" });
@@ -92,7 +97,9 @@ const CareerProgram = () => {
     isSignedIn: !!user,
     isSubscribed,
     hasEmpCode,
-    persistedStep: progress?.current_step ?? null,
+    persistedStep: isSubscribed && hasEmpCode
+      ? (referralStats.eligible ? 6 : referralStats.points > 0 ? 5 : 4)
+      : null,
   };
   const visibleSteps = getVisibleSteps(stepCtx).map(vs => {
     // Re-hydrate icon/desc from original STEPS since helper strips them.
@@ -102,10 +109,6 @@ const CareerProgram = () => {
   const skipReason = getSkipReason(stepCtx);
   const currentStep = getCurrentStep(stepCtx);
   const progressPercent = getProgressPercent(stepCtx);
-
-  // Check if today's promotions need reset
-  const todayStr = new Date().toISOString().split("T")[0];
-  const dailyCount = progress?.last_promotion_date === todayStr ? (progress?.daily_promotions || 0) : 0;
 
   // Step 1: Registration (also handles signup if not logged in)
   const handleRegister = async (e: React.FormEvent) => {
@@ -197,54 +200,6 @@ const CareerProgram = () => {
       setProgress(prev => prev ? { ...prev, current_step: 4 } : null);
       toast.success("Your referral code is ready!");
     }
-    setSubmitting(false);
-  };
-
-  // Step 4: Mark as promoted (unlimited, min 3 per day)
-  const handlePromote = async () => {
-    if (!user || !progress) return;
-    setSubmitting(true);
-
-    // Log promotion
-    await supabase.from("promotion_logs").insert({ user_id: user.id });
-
-    const newDailyCount = dailyCount + 1;
-    const newTotal = (progress.total_promotions || 0) + 1;
-    const dayCompleted = newDailyCount >= 3;
-
-    let newStreak = progress.streak_days || 0;
-    let newActiveDays = progress.total_active_days || 0;
-
-    if (dayCompleted) {
-      newStreak += 1;
-      newActiveDays += 1;
-    }
-
-    const isEligible = newStreak >= MIN_STREAK_FOR_ELIGIBLE;
-    const newStep = isEligible ? 6 : newStreak >= 1 ? 5 : 4;
-
-    await supabase.from("career_progress").update({
-      daily_promotions: newDailyCount,
-      last_promotion_date: todayStr,
-      total_promotions: newTotal,
-      streak_days: newStreak,
-      total_active_days: newActiveDays,
-      eligible: isEligible,
-      current_step: Math.max(progress.current_step, newStep),
-    }).eq("user_id", user.id);
-
-    setProgress(prev => prev ? {
-      ...prev,
-      daily_promotions: newDailyCount,
-      last_promotion_date: todayStr,
-      total_promotions: newTotal,
-      streak_days: newStreak,
-      total_active_days: newActiveDays,
-      eligible: isEligible,
-      current_step: Math.max(prev.current_step, newStep),
-    } : null);
-
-    toast.success(dayCompleted && newDailyCount === 3 ? "Minimum 3 done! Streak updated! Keep going!" : `Promoted! (${newDailyCount} today${newDailyCount < 3 ? `, ${3 - newDailyCount} more for streak` : ""})`);
     setSubmitting(false);
   };
 
@@ -427,33 +382,13 @@ const CareerProgram = () => {
         return (
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Share via WhatsApp, Instagram, or college groups. <strong>Minimum 3 promotions per day required It is count when subscription is Done by your referal</strong> — no upper limit!
+              Share your referral link on WhatsApp, Instagram, or college groups. Each referred user’s first verified Pro payment automatically adds one streak point, even when several pay on the same day. No manual logging is needed.
             </p>
-            <div className="flex items-center justify-between bg-muted rounded-xl p-3">
-              <span className="text-sm font-medium">Today's Promotions</span>
-              <Badge variant={dailyCount >= 3 ? "default" : "outline"} className={dailyCount >= 3 ? "bg-secondary" : ""}>
-                {dailyCount} done {dailyCount < 3 ? `(${3 - dailyCount} more needed)` : "✓"}
-              </Badge>
-            </div>
-            {dailyCount < 3 && <Progress value={(dailyCount / 3) * 100} className="h-2" />}
-            <Button onClick={handlePromote} disabled={submitting} className="w-full gap-2">
-              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Megaphone className="h-4 w-4" />}
-              Log Promotion (+1)
-            </Button>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-muted/50 rounded-lg p-2">
-                <p className="text-lg font-bold">{progress?.total_promotions || 0}</p>
-                <p className="text-[10px] text-muted-foreground">Total</p>
-              </div>
-              <div className="bg-muted/50 rounded-lg p-2">
-                <p className="text-lg font-bold flex items-center justify-center gap-0.5"><Flame className="h-3.5 w-3.5 text-orange-500" />{progress?.streak_days || 0}</p>
-                <p className="text-[10px] text-muted-foreground">Streak</p>
-              </div>
-              <div className="bg-muted/50 rounded-lg p-2">
-                <p className="text-lg font-bold">{progress?.total_active_days || 0}</p>
-                <p className="text-[10px] text-muted-foreground">Active Days</p>
-              </div>
-            </div>
+            {referrals.isError ? <p role="alert" className="text-sm text-destructive">Could not load paid-referral progress. Use Refresh referrals below to retry.</p> : referrals.isPending ? <p role="status">Loading paid-referral progress…</p> : <div className="grid grid-cols-3 gap-2 text-center">
+              <StatCard icon={Users} label="Signed up" value={referrals.data?.total ?? 0} />
+              <StatCard icon={Flame} label="Streak points" value={referralStats.points} />
+              <StatCard icon={CreditCard} label="Paid referrals" value={referrals.data?.paid ?? 0} />
+            </div>}
             <Link to="/emp">
               <Button className="w-full gap-2 bg-gradient-to-r from-primary to-secondary text-white font-bold py-5 text-base shadow-lg hover:shadow-xl transition-all">
                 <TrendingUp className="h-5 w-5" /> Open Employee Dashboard
@@ -468,36 +403,36 @@ const CareerProgram = () => {
         return (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
-              <StatCard icon={Calendar} label="Active Days" value={progress?.total_active_days || 0} />
-              <StatCard icon={Flame} label="Streak Days" value={progress?.streak_days || 0} />
-              <StatCard icon={Megaphone} label="Total Promotions" value={progress?.total_promotions || 0} />
-              <StatCard icon={Users} label="Total Referrals" value="-" />
+              <StatCard icon={Users} label="Signed up" value={referrals.data?.total ?? 0} />
+              <StatCard icon={Flame} label="Streak points" value={referralStats.points} />
+              <StatCard icon={CreditCard} label="Paid referrals" value={referrals.data?.paid ?? 0} />
+              <StatCard icon={TrendingUp} label="Paid conversion" value={`${referralStats.conversion.toFixed(0)}%`} />
             </div>
             <div className="bg-muted rounded-xl p-3">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-sm font-medium">Eligibility Progress</span>
-                <span className="text-xs text-muted-foreground">{Math.min(progress?.streak_days || 0, MIN_STREAK_FOR_ELIGIBLE)}/{MIN_STREAK_FOR_ELIGIBLE} days</span>
+                <span className="text-xs text-muted-foreground">{Math.min(referralStats.points, MIN_STREAK_FOR_ELIGIBLE)}/{MIN_STREAK_FOR_ELIGIBLE} points</span>
               </div>
-              <Progress value={Math.min(((progress?.streak_days || 0) / MIN_STREAK_FOR_ELIGIBLE) * 100, 100)} className="h-2" />
+              <Progress value={Math.min(((referralStats.points) / MIN_STREAK_FOR_ELIGIBLE) * 100, 100)} className="h-2" />
             </div>
-            {progress?.eligible ? (
+            {referralStats.eligible ? (
               <Badge className="bg-secondary w-full justify-center py-2">
                 <Award className="h-4 w-4 mr-1" /> You're Eligible! Proceed to Step 6
               </Badge>
             ) : (
               <p className="text-xs text-muted-foreground text-center">
-                Maintain a {MIN_STREAK_FOR_ELIGIBLE}-day streak & {MIN_CONVERSION_RATE}% referral conversion to become eligible
+                Reach {MIN_STREAK_FOR_ELIGIBLE} paid-referral streak points & {MIN_CONVERSION_RATE}% referral conversion to become eligible
               </p>
             )}
           </div>
         );
 
       case 6:
-        if (!progress?.eligible) {
+        if (!referralStats.eligible) {
           return (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <Lock className="h-8 w-8 text-muted-foreground/40 mb-2" />
-              <p className="text-sm text-muted-foreground">Complete {MIN_STREAK_FOR_ELIGIBLE}-day streak & {MIN_CONVERSION_RATE}% conversion to unlock</p>
+              <p className="text-sm text-muted-foreground">Reach {MIN_STREAK_FOR_ELIGIBLE} paid-referral streak points & {MIN_CONVERSION_RATE}% conversion to unlock</p>
             </div>
           );
         }
@@ -555,7 +490,7 @@ const CareerProgram = () => {
             <div className="grid gap-2 sm:grid-cols-2">
               {[
                 { icon: Trophy, title: "Earn Per Referral", text: "₹400 + ₹100 + ₹50 across 3 levels for every subscription your code brings." },
-                { icon: Flame, title: "30-Day Streak", text: "Log at least 3 promotions daily for 30 days to become eligible." },
+                { icon: Flame, title: "30 Streak Points", text: "Each referred member’s first verified Pro payment adds one point." },
                 { icon: Briefcase, title: "Get Hired", text: "Eligible members can apply for internship, job or a signed certificate." },
                 { icon: Award, title: "80% Conversion", text: "Higher-quality referrals lead to faster promotion inside the program." },
               ].map((h, i) => (
@@ -576,9 +511,9 @@ const CareerProgram = () => {
                   "Register with your name, college, course and phone number below (Step 1).",
                   "Activate your Smartlio Pro subscription — ₹83.25/m with a referral code, or ₹249.92/m without (Step 2).",
                   "Copy your unique referral code and share link from Step 3.",
-                  "Promote daily on WhatsApp, Instagram and college groups — minimum 3 real promotions per day.",
+                  "Share your referral link. Verified Pro payments count automatically, once per referred member.",
                   "Track streak, referrals and earnings in the Employee Dashboard (/emp).",
-                  "Maintain a 30-day streak and 80% conversion to unlock hiring in Step 6.",
+                  "Reach 30 paid-referral points and 80% conversion to unlock hiring in Step 6.",
                 ].map((t, i) => (
                   <li key={i} className="flex gap-2 text-xs">
                     <span className="h-5 w-5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
@@ -669,6 +604,8 @@ const CareerProgram = () => {
             );
           })}
         </div>
+
+        {user && <div className="mt-6"><MemberReferrals /></div>}
 
         {/* Final CTA */}
         <div className="mt-8 text-center">

@@ -914,6 +914,14 @@ export type Database = {
         Returns: string
       }
       get_cron_secret: { Args: Record<PropertyKey, never>; Returns: string }
+      get_my_generation_usage: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          report_type: string
+          used: number
+        }[]
+      }
+      get_my_referrals: { Args: { _page?: number }; Returns: Json }
       get_user_referral_code: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {

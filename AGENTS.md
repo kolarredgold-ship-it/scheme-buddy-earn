@@ -10,3 +10,5 @@
 - Public jobs reuse existing employment records, filtered by the shared job-category predicate; non-job scheme routes are unavailable, preserving stored data without exposing scheme discovery.
 - Public record reads are restricted to job categories by row-level security and by privileged search and indexing functions; existing administrator access stays intact so hidden records remain manageable without public exposure.
 - Report prose retains nonempty token-limited answers and caps per-request word ranges; JSON tools remain strict, so report retries do not discard usable chapters or alter credit claims.
+
+- Member referral lists use a caller-scoped RPC returning only direct-referral names, codes and signup/first-verified-subscription dates; career points derive from distinct paid referrals, never client promotion writes or subscription status.

@@ -49,7 +49,7 @@ export default function TopupDialog({ open, onOpenChange, onSuccess }: Props) {
             <CreditCard className="h-5 w-5 text-primary" /> Top-up AI Credits
           </DialogTitle>
           <DialogDescription>
-            Instantly unlock 3 more AI generations across every Smartlio tool.
+            Add 3 full-report generations and 5 generations to each other per-tool balance.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">

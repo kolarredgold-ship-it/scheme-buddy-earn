@@ -3,6 +3,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { Link, Navigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Layout from "@/components/Layout";
+import DashboardGenerations from "@/components/DashboardGenerations";
+import MemberReferrals from "@/components/MemberReferrals";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -114,6 +116,8 @@ const Dashboard = () => {
           </Card>
         </div>
 
+        <DashboardGenerations />
+
         {/* Referral Section */}
         <Card>
           <CardHeader>
@@ -136,6 +140,8 @@ const Dashboard = () => {
             </Button>
           </CardContent>
         </Card>
+
+        <MemberReferrals />
 
         {/* Quick Actions */}
         <div className="flex flex-wrap gap-3">

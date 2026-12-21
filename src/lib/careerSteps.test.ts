@@ -93,6 +93,10 @@ describe("CareerProgram step gating", () => {
     });
   });
 
+  it("unlocks promotion tracking when the subscribed member already has a referral code", () => {
+    expect(getCurrentStep({ isSignedIn: true, isSubscribed: true, hasEmpCode: true })).toBe(4);
+  });
+
   it("step definitions are stable", () => {
     expect(CAREER_STEPS).toHaveLength(6);
   });

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
@@ -57,6 +58,7 @@ export default function RazorpayCheckoutButton({
 }: Props) {
 
   const [loading, setLoading] = useState(false);
+  const queryClient = useQueryClient();
   const { user, profile } = useAuth();
   const navigate = useNavigate();
 
@@ -112,6 +114,10 @@ export default function RazorpayCheckoutButton({
             onFailure?.(vErr || verify);
             return;
           }
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: ["dashboard-generations"] }),
+            queryClient.invalidateQueries({ queryKey: ["member-referrals"] }),
+          ]);
           toast.success("Payment successful — access unlocked!");
           void trackEvent("payment_completed", paymentType);
           onSuccess?.({

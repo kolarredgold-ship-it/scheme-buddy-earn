@@ -72,3 +72,11 @@
 - [x] Verify supplied app icon, opening screen, and install page; browser checked supplied artwork and both icon dimensions.
 - [x] Restore old job links without exposing non-job records; update search, sharing and AI assistant links. Seven targeted tests passed; browser checked redirect, preserved query/fragment, canonical, reload and missing records with simulated listing data.
 - [x] Check reported App error and verify routes; no reported boolean assignment exists in current App. Assistant manifest regenerated; published endpoint awaits republishing.
+
+## Dashboard generations and paid-referral career progress
+- [x] Show remaining per-tool generations with payment-success refresh; verified real free-member balances and simulated Pro/top-up refresh without taking payment. Label the separate legacy quick-report balance.
+- [x] Add Career access and caller-scoped paginated referred-signup lists on dashboard, Career and EMP; checked actual empty test-member referrals and simulated paid referrals.
+- [x] Remove manual promotion logging; derive member Career points from first verified subscription payment per direct referred profile, not days, renewals or top-ups; preserve 30 points/80% conversion.
+- [x] Reported main iterator and NotFound onSelect references are absent. Startup, 404, desktop/mobile dashboard, Career and EMP checks passed; 24 targeted tests passed. No real payment was made.
+
+- [x] Simplify generation display to exactly two boxes: Report Generations and AI Tools, with optional per-tool details; checked desktop/mobile and simulated refresh. New Index queryClient reference is absent, and homepage startup passed.

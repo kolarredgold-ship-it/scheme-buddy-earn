@@ -45,7 +45,7 @@ export function getCurrentStep(ctx: StepContext): number {
   const derived = !ctx.isSignedIn ? 1
     : !ctx.isSubscribed ? 2
     : !ctx.hasEmpCode ? 3
-    : 3;
+    : 4;
   const persisted = ctx.persistedStep ?? 0;
   return Math.max(derived, persisted);
 }
