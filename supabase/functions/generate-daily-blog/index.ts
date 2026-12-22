@@ -50,7 +50,7 @@ Rules:
 - Never describe Smartlio as an MLM or a get-rich-quick platform.
 - Educational and honest tone. Warn against scams. Always cite realistic Indian examples.
 - EVERY article MUST include a section titled exactly "## Join the Smartlio Career Program (Work from Home)" with 2-3 lines and a markdown link to https://smartlio.in/career-program.
-- For investor/acquisition topics, ALSO include a section titled exactly "## Invest in or Acquire Smartlio" with 2-3 honest lines: Smartlio is open to acquisition or strategic investment; the product, payments and SEO engine are built and the founders are mainly looking for marketing capital to scale. Link to https://smartlio.in/investors and mention contact email omlaytechnologies@gmail.com.
+- For investor/acquisition topics, ALSO include a section titled exactly "## Invest in or Acquire Smartlio" with 2-3 honest lines: Smartlio is open to acquisition or strategic investment; the product, payments and SEO engine are built and the founders are mainly looking for marketing capital to scale. Link to https://smartlio.in/investors and mention contact email info@smartlio.in.
 - MOST articles should end with a conversion-focused section titled exactly "## Go Pro with Smartlio (₹83.25/Month)" with 3-4 honest lines: Pro unlocks full scheme details, all AI tools (internship reports, resumes, SOPs, mock interviews) and more credits — priced at ₹999/year (₹83.25/month equivalent). Link to https://smartlio.in/subscription. This is the primary conversion goal; make it persuasive but honest.
 - End every article with a short CTA to smartlio.in, /subscription and /ai-tools.`;
 

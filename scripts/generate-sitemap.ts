@@ -22,6 +22,7 @@ const STATIC_ROUTES: { path: string; priority: string; changefreq: string }[] = 
   { path: "/leaderboard", priority: "0.6", changefreq: "daily" },
   { path: "/install", priority: "0.5", changefreq: "monthly" },
   { path: "/about-us", priority: "0.4", changefreq: "yearly" },
+  { path: "/smartlio-technologies", priority: "0.6", changefreq: "monthly" },
   { path: "/contact-us", priority: "0.4", changefreq: "yearly" },
   { path: "/investors", priority: "0.6", changefreq: "monthly" },
   { path: "/faq", priority: "0.6", changefreq: "monthly" },

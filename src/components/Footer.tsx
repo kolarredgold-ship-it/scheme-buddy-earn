@@ -13,6 +13,7 @@ const footerLinks = {
   ],
   company: [
     { label: "About Us", to: "/about-us" },
+    { label: "SmartLio Technologies", to: "/smartlio-technologies" },
     { label: "Investors", to: "/investors" },
 
     { label: "FAQ", to: "/faq" },
@@ -48,8 +49,8 @@ const Footer = () => {
               India's trusted edu-tech platform for AI-powered career tools, jobs, and skill-building programs. Free to explore, powerful with Pro.
             </p>
             <div className="flex flex-col gap-2 text-sm text-slate-300">
-              <a href="mailto:omlaytechnologies@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
-                <Mail className="h-4 w-4 text-orange-500" /> omlaytechnologies@gmail.com
+              <a href="mailto:info@smartlio.in" className="flex items-center gap-2 hover:text-white transition-colors">
+                <Mail className="h-4 w-4 text-orange-500" /> info@smartlio.in
               </a>
               <a href="tel:7899666679" className="flex items-center gap-2 hover:text-white transition-colors">
                 <Phone className="h-4 w-4 text-orange-500" /> 7899666679
@@ -175,6 +176,10 @@ const Footer = () => {
             </div>
           </div>
         </div>
+        <p className="mt-6 text-center text-xs text-slate-300">
+          Design and Developed by {" "}
+          <Link to="/smartlio-technologies" className="font-semibold text-white hover:underline">SmartLio Technologies</Link>
+        </p>
       </div>
     </footer>
   );

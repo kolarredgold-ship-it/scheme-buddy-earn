@@ -41,6 +41,7 @@ const TermsConditions = lazy(() => import("./pages/TermsConditions"));
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
+const SmartlioTechnologies = lazy(() => import("./pages/SmartlioTechnologies"));
 const Investors = lazy(() => import("./pages/Investors"));
 const Faq = lazy(() => import("./pages/Faq"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
@@ -119,6 +120,7 @@ const App = () => {
               <Route path="/refund-policy" element={<RefundPolicy />} />
               <Route path="/contact-us" element={<ContactUs />} />
               <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/smartlio-technologies" element={<SmartlioTechnologies />} />
               <Route path="/investors" element={<Investors />} />
               <Route path="/faq" element={<Faq />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />

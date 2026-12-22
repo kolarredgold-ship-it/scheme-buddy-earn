@@ -80,3 +80,8 @@
 - [x] Reported main iterator and NotFound onSelect references are absent. Startup, 404, desktop/mobile dashboard, Career and EMP checks passed; 24 targeted tests passed. No real payment was made.
 
 - [x] Simplify generation display to exactly two boxes: Report Generations and AI Tools, with optional per-tool details; checked desktop/mobile and simulated refresh. New Index queryClient reference is absent, and homepage startup passed.
+
+## SmartLio Technologies and contact update
+- [x] Update public contact email to info@smartlio.in and add the exact linked footer credit.
+- [x] Add a public company landing page featuring existing Smartlio products and include it in both sitemap catalogs.
+- [x] Check desktop/mobile navigation, email links, page metadata and homepage startup; browser checks and build passed. The reported button-handler error is absent. Updated sitemap and manual blog-generator functions deployed without triggering generation.

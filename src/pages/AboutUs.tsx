@@ -42,7 +42,7 @@ const AboutUs = () => (
         url: "https://smartlio.in",
         description:
           "Indian edu-tech platform for job discovery, AI student tools and career training.",
-        email: "omlaytechnologies@gmail.com",
+        email: "info@smartlio.in",
         telephone: "+91-7899666679",
         address: {
           "@type": "PostalAddress",

@@ -20,7 +20,7 @@ import {
   PieChart,
 } from "lucide-react";
 
-const EMAIL = "omlaytechnologies@gmail.com";
+const EMAIL = "info@smartlio.in";
 const PHONE = "7899666679";
 const PHONE_INTL = "+917899666679";
 
