@@ -85,3 +85,7 @@
 - [x] Update public contact email to info@smartlio.in and add the exact linked footer credit.
 - [x] Add a public company landing page featuring existing Smartlio products and include it in both sitemap catalogs.
 - [x] Check desktop/mobile navigation, email links, page metadata and homepage startup; browser checks and build passed. The reported button-handler error is absent. Updated sitemap and manual blog-generator functions deployed without triggering generation.
+
+## Company services focus
+- [x] Refocus the company page on website and app development, especially MLM apps, with service enquiries and no invented portfolio claims.
+- [x] Desktop/mobile service content, email enquiry links, section navigation, metadata and homepage startup passed browser checks; build OK. Reported main.tsx number/string error is absent; email delivery was not tested.
